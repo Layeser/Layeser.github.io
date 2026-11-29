@@ -37,7 +37,7 @@ export const experience: Experience[] = [
     ],
     stack: [
       'Python', 'SQL', 'scikit-learn', 'PyTorch', 'Optuna', 'LangChain', 'LangGraph', 'MCP', 'Kafka', 'Redis',
-      'Airflow', 'PostgreSQL', 'AWS S3', 'MLflow', 'DVC', 'Evidently', 'Prometheus', 'Grafana', 'Docker', 'GitHub Actions',
+      'Airflow', 'PostgreSQL', 'AWS S3', 'MLflow', 'DVC', 'Evidently', 'Prometheus', 'Grafana', 'Docker', 'Kubernetes', 'GitHub Actions',
     ],
     client: {
       note: { en: 'Confidential, no public code.', fr: 'Confidentielle, pas de code public.' },
@@ -131,7 +131,7 @@ export const experience: Experience[] = [
         },
       },
     ],
-    stack: ['Python', 'SQL', 'PyTorch', 'LangChain', 'FAISS', 'FastAPI', 'Docker', 'Django', 'Git', 'Power BI', 'SAP'],
+    stack: ['Python', 'SQL', 'PyTorch', 'LangChain', 'FAISS', 'FastAPI', 'RabbitMQ', 'Celery', 'Redis', 'Docker', 'Azure', 'Git', 'Power BI', 'SAP'],
   },
   {
     id: 'idus',
@@ -216,21 +216,20 @@ export const skills: SkillGroup[] = [
   },
   {
     title: { en: 'Data Engineering', fr: 'Data engineering' },
-    items: ['Databricks', 'Spark (PySpark, Spark SQL)', 'Kafka', 'CDC (Debezium)', 'Airflow', 'PostgreSQL', 'Redis', 'ETL / ELT', 'SQL', 'Pandas', 'Polars'],
+    items: ['Databricks', 'Spark (PySpark, Spark SQL)', 'Kafka', 'RabbitMQ', 'Celery', 'CDC (Debezium)', 'Airflow', 'PostgreSQL', 'MongoDB (NoSQL)', 'Redis', 'ETL / ELT', 'SQL', 'Pandas', 'Polars'],
   },
   {
     title: { en: 'MLOps & DevOps', fr: 'MLOps & DevOps' },
     items: [
-      'MLflow', 'DVC', 'Docker', 'CI/CD (GitHub Actions)', 'pytest', 'Optuna', 'Evidently', 'Prometheus', 'Grafana',
-      'AWS (S3, EC2, SageMaker)',
+      'MLflow', 'DVC', 'Docker', 'Kubernetes', 'CI/CD (GitHub Actions)', 'pytest', 'Locust', 'Optuna', 'Evidently', 'Prometheus',
+      'Grafana', 'AWS (S3, EC2, SageMaker)', 'Azure',
     ],
-    notions: ['Azure', 'GCP'],
-    inTraining: ['Kubernetes'],
+    notions: ['GCP'],
   },
   {
     title: { en: 'Backend & Software Engineering', fr: 'Backend & génie logiciel' },
     items: [
-      { en: 'Python (async, asyncio)', fr: 'Python (asynchrone, asyncio)' }, 'FastAPI', 'Pydantic', { en: 'REST APIs', fr: 'API REST' }, 'C++', 'Linux / Bash', 'Git', 'Gradio', 'Streamlit',
+      'Python', 'FastAPI', 'Pydantic', { en: 'REST APIs', fr: 'API REST' }, 'C++', 'Linux / Bash', 'Git', 'Gradio', 'Streamlit',
       'Power BI',
     ],
     notions: ['Tableau', 'Qlik'],
