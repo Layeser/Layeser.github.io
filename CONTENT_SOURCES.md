@@ -104,6 +104,11 @@ The English and French texts state the same facts; each row covers both.
 | | Answer review: 52 vs 32 model calls (+62 %), no measured gain; first model 7 / 15, 45 € instead of 35 € | README Evaluation |
 | | Card trace: scenario `book_room` (user 4, Julien Petit, manager): tools `room_availability`, `book_room` (approved), final answer verbatim | data/scenarios.json; reports/eval_qwen3.8-27b_noreview.json |
 
+## In-browser demos (`src/demos/`, `public/demos/`)
+| Demo | Source |
+|---|---|
+| BPE tokenizer (ml-from-scratch page) | Merges exported by `scripts/demos/export_bpe.py` with the portfolio's own `BPETokenizer` (read-only import; vocabulary 4,096; English: Pride and Prejudice, French: Monte-Cristo first 80 %). `src/demos/bpe.ts` is a TypeScript port of `encode`/`decode`; `node qa/bpe_test.mjs` checks it gives the Python ids exactly on 254 texts (`qa/bpe_golden.json`). |
+
 ## Figures (`public/figures/`)
 Each figure is a file from `ai-portfolio/<project>/reports/figures/` (ml-from-scratch: `figures/`), converted to WebP/PNG without editing (the captioning examples are only trimmed of their white margin).
 Alt texts describe what the README says the figure shows.

@@ -11,6 +11,7 @@ import type { Lang } from '../content/types'
 import { dictionaries, homePath, projectPath } from '../lib/i18n'
 import { plain, typeset } from '../lib/typography'
 import { NotFound } from './NotFound'
+import { BpeDemo } from '../demos/BpeDemo'
 
 export function ProjectPage({ lang }: { lang: Lang }) {
   const { slug = '' } = useParams()
@@ -87,6 +88,7 @@ export function ProjectPage({ lang }: { lang: Lang }) {
                 </section>
               )
             })}
+            {p.demo === 'bpe' && <BpeDemo lang={lang} />}
             {p.figures.length > 0 && (
               <div className="space-y-8">
                 {p.figures.map((f) => (

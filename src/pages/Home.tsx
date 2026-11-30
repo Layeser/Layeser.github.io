@@ -154,6 +154,12 @@ function ProjectCard({ p, lang, big }: { p: Project; lang: Lang; big: boolean })
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           {typeset(p.domain[lang], lang)}
           <span className="sr-only"> · {d.work.personal}</span>
+          {p.demo && (
+            <span className="ml-auto inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 normal-case tracking-normal text-emerald-700 dark:text-emerald-400">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" aria-hidden="true" />
+              {lang === 'fr' ? 'Démo en direct' : 'Live demo'}
+            </span>
+          )}
         </p>
         <h3 className={`font-bold ${big || wide ? 'text-2xl' : 'text-xl'}`}>
           <Link to={projectPath(lang, p.slug)} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">

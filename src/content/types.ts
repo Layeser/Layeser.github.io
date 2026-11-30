@@ -132,6 +132,8 @@ export interface Project {
   /** short field label shown on the card, e.g. "LLM · Agents" */
   domain: Bi
   cover?: Cover
+  /** an interactive demo shown on the project page, running in the browser */
+  demo?: 'bpe'
   title: Bi
   line: Bi
   /** the single number on the card */
