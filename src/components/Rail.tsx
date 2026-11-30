@@ -8,18 +8,20 @@ const T = {
 }
 
 /**
- * A horizontal rail of cards that scrolls by itself every few seconds. It stops while the pointer or the keyboard
- * focus is inside, for a while after any manual scroll, when it is off screen, and for good when the reader asks for
- * reduced motion or presses pause (WCAG 2.2.2). Without JavaScript it is a plain scrollable row.
+ * A horizontal rail of cards that scrolls by itself every few seconds. It waits 8 s after any manual scroll or arrow
+ * click, stops when it is off screen, and stays still when the reader presses pause (WCAG 2.2.2) or asks the system
+ * for reduced motion, until they press play. A bar filling the active dot shows that it is running. Hovering or
+ * focusing it does not pause it: that made the rail look broken, since a reader's mouse is usually on it.
+ * Without JavaScript it is a plain scrollable row.
  */
 export function Rail({ children, lang, interval = 4500 }: { children: ReactNode; lang: Lang; interval?: number }) {
   const t = T[lang]
   const track = useRef<HTMLUListElement>(null)
   const [active, setActive] = useState(0)
   const [playing, setPlaying] = useState(true)
-  const [hold, setHold] = useState(false) // pointer or focus inside
   const [visible, setVisible] = useState(false)
-  const lastManual = useRef(0)
+  const [nudge, setNudge] = useState(0) // bumped by every manual action: restarts the wait
+  const [wait, setWait] = useState(interval)
   const count = Children.count(children)
 
   const step = useCallback(() => {
@@ -51,12 +53,13 @@ export function Rail({ children, lang, interval = 4500 }: { children: ReactNode;
   }, [])
 
   useEffect(() => {
-    if (!playing || hold || !visible) return
-    const id = window.setInterval(() => {
-      if (Date.now() - lastManual.current > 8000) go(1)
-    }, interval)
-    return () => window.clearInterval(id)
-  }, [playing, hold, visible, go, interval])
+    if (!playing || !visible) return
+    const id = window.setTimeout(() => {
+      setWait(interval)
+      go(1)
+    }, wait)
+    return () => window.clearTimeout(id)
+  }, [playing, visible, active, nudge, wait, go, interval])
 
   const onScroll = () => {
     const el = track.current
@@ -64,7 +67,8 @@ export function Rail({ children, lang, interval = 4500 }: { children: ReactNode;
     if (el && s) setActive(Math.min(count - 1, Math.round(el.scrollLeft / s)))
   }
   const manual = () => {
-    lastManual.current = Date.now()
+    setWait(8000) // a reader who moved the rail gets time to read before it moves again
+    setNudge((n) => n + 1)
   }
 
   return (
@@ -72,10 +76,6 @@ export function Rail({ children, lang, interval = 4500 }: { children: ReactNode;
       role="region"
       aria-roledescription="carousel"
       aria-label={t.label}
-      onMouseEnter={() => setHold(true)}
-      onMouseLeave={() => setHold(false)}
-      onFocus={() => setHold(true)}
-      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget as Node | null) && setHold(false)}
     >
       <ul
         ref={track}
@@ -101,7 +101,15 @@ export function Rail({ children, lang, interval = 4500 }: { children: ReactNode;
         </div>
         <div className="hidden flex-1 items-center gap-1.5 sm:flex" aria-hidden="true">
           {Array.from({ length: count }, (_, i) => (
-            <span key={i} className={`h-1.5 rounded-full transition-all duration-300 ${i === active ? 'w-6 bg-accent' : 'w-1.5 bg-line'}`} />
+            <span key={i} className={`relative h-1.5 overflow-hidden rounded-full transition-all duration-300 ${i === active ? 'w-8 bg-accent/30' : 'w-1.5 bg-line'}`}>
+              {i === active && (
+                <span
+                  key={`${active}-${nudge}-${playing}-${visible}`}
+                  className={`absolute inset-y-0 left-0 rounded-full bg-accent ${playing && visible ? 'rail-progress' : 'w-full'}`}
+                  style={{ animationDuration: `${wait}ms` }}
+                />
+              )}
+            </span>
           ))}
         </div>
         <p className="metric ml-auto whitespace-nowrap text-sm text-faint" aria-hidden="true">

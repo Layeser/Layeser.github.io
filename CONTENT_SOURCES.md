@@ -48,8 +48,8 @@ The English and French texts state the same facts; each row covers both.
 | Claim | Source |
 |---|---|
 | Preparatory classes in Côte d'Ivoire, Centrale Casablanca, Centrale Lille, AI specialisation | CV education l.3–5 |
-| RAG for a finance team; fraud detection for a microfinance institution; attention mechanism under review at CVPR | CV experience l.34, l.3–6, l.17–20 |
-| Validation leak found in the winning Kaggle model | README text-to-motion-retrieval l.15–19 |
+| Stellantis: RAG assistant for the finance team; invoice processing (OCR + LLM), 93 % of invoices fully correct (out of 500) | CV experience (Stellantis bullets); same claims as `career.ts` |
+| Fraud detection on 2 M transactions for a microfinance institution; attention mechanism for spiking networks submitted to CVPR | CV experience l.3–6, l.17–20 |
 
 ## Projects (`src/content/projects.ts`)
 | Project | Claims | Source |

@@ -63,8 +63,9 @@ export const en: Dictionary = {
   about: {
     title: 'About',
     paragraphs: [
-      "I trained as an engineer through two years of preparatory classes in Côte d'Ivoire, then at École Centrale Casablanca and École Centrale de Lille, where I specialised in AI. Along the way I have built a RAG assistant for a finance team, a fraud-detection system for a microfinance institution, and a new attention mechanism for spiking neural networks, now under review at CVPR.",
-      'The thread through that work is simple: a model is not done when it runs in a notebook. It is done when it is evaluated on data it has never seen, deployed behind an API, and watched once it runs. That is why my project pages show their protocols, their limitations, and what the measurements changed in my choices.',
+      "I'm an AI engineer, trained in Côte d'Ivoire, then at École Centrale Casablanca and École Centrale de Lille.",
+      "I build AI that people actually use. At Stellantis: a RAG assistant for the finance team and an invoice-processing pipeline (OCR + LLM) that gets 93 % of invoices fully right. For a microfinance institution: fraud detection on 2 million transactions. In research: a new attention mechanism for spiking neural networks, submitted to CVPR.",
+      "My rule is simple: a model is finished when it has been tested on data it has never seen, runs behind an API, and is monitored in production.",
     ],
   },
   contact: {

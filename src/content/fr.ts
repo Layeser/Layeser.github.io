@@ -64,8 +64,9 @@ export const fr: Dictionary = {
   about: {
     title: 'À propos',
     paragraphs: [
-      "J'ai suivi deux ans de classes préparatoires en Côte d'Ivoire, puis l'École Centrale Casablanca et l'École Centrale de Lille, où je me suis spécialisé en IA. En chemin, j'ai construit un assistant RAG pour une équipe finance, un système de détection de fraude pour une institution de microfinance, et un nouveau mécanisme d'attention pour les réseaux de neurones à impulsions, aujourd'hui en relecture à CVPR.",
-      "Le fil conducteur est simple : un modèle n'est pas terminé quand il tourne dans un notebook. Il l'est quand il est évalué sur des données qu'il n'a jamais vues, déployé derrière une API et surveillé une fois en service. C'est pour cela que mes pages projets montrent leurs protocoles, leurs limites et ce que les mesures ont changé dans mes choix.",
+      "Je suis ingénieur IA, formé en Côte d'Ivoire, puis à l'École Centrale Casablanca et à l'École Centrale de Lille.",
+      "Je construis de l'IA que des gens utilisent vraiment. Chez Stellantis : un assistant RAG pour l'équipe finance et une chaîne de traitement des factures (OCR + LLM) qui extrait 93 % des factures sans aucune erreur. Pour une institution de microfinance : la détection de fraude sur 2 millions de transactions. En recherche : un nouveau mécanisme d'attention pour les réseaux de neurones à impulsions, soumis à CVPR.",
+      "Ma règle est simple : un modèle est terminé quand il a été testé sur des données qu'il n'a jamais vues, qu'il tourne derrière une API et qu'il est surveillé en production.",
     ],
   },
   contact: {

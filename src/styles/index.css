@@ -139,6 +139,10 @@
   animation: turn 8s linear infinite;
 }
 
+/* The active dot of a playing rail fills up until the next slide. */
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+.rail-progress { animation: fill linear both; }
+
 /* Horizontal rails: scroll without a visible bar, faded at the edges. */
 .rail { scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
