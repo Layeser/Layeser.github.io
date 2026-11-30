@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { AlertTriangle, ArrowLeft, ArrowRight, FlaskConical } from 'lucide-react'
 import { Github } from '../components/brand'
 import { Link, useParams } from 'react-router-dom'
@@ -22,6 +23,8 @@ export function ProjectPage({ lang }: { lang: Lang }) {
   const idx = projects.indexOf(p)
   const next = projects[(idx + 1) % projects.length]
   const title = `${plain(p.title[lang], lang)} — Sekou Kaba`
+  const placed = new Set(p.sections.flatMap((s) => s.figures ?? []))
+  const rest = p.figures.filter((f) => !placed.has(f.src)) // figures no section claims go at the end
   return (
     <Layout lang={lang}>
       <Seo
@@ -67,33 +70,43 @@ export function ProjectPage({ lang }: { lang: Lang }) {
 
         <div className="shell grid gap-12 py-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
           <div className="min-w-0 space-y-12">
-            {p.sections.map((s) => {
+            {p.lead && (
+              <blockquote className="border-l-4 border-accent pl-5 text-2xl font-semibold leading-snug text-ink sm:text-[1.7rem]">
+                {typeset(p.lead[lang], lang)}
+              </blockquote>
+            )}
+            {p.sections.map((s, i) => {
               const isLimit = s.kind === 'limitations'
+              const figs = (s.figures ?? []).map((src) => p.figures.find((f) => f.src === src)).filter((f) => f !== undefined)
               return (
-                <section
-                  key={s.kind}
-                  aria-labelledby={`s-${s.kind}`}
-                  className={isLimit ? 'rounded-2xl border border-warn/40 bg-warn/5 p-6 sm:p-8' : ''}
-                >
-                  <h2 id={`s-${s.kind}`} className={`flex items-center gap-2 text-2xl font-bold ${isLimit ? 'text-ink' : ''}`}>
-                    {isLimit && <AlertTriangle size={20} aria-hidden="true" className="text-warn" />}
-                    {d.project.headings[s.kind]}
-                  </h2>
-                  <div className="mt-4 max-w-prose space-y-4 text-[1.0625rem] leading-relaxed text-muted">
-                    {s.body[lang].map((para) => (
-                      <p key={para}>
-                        <Rich text={para} lang={lang} />
-                      </p>
-                    ))}
-                  </div>
-                </section>
+                <Fragment key={s.kind}>
+                  <section
+                    aria-labelledby={`s-${s.kind}`}
+                    className={isLimit ? 'rounded-2xl border border-warn/40 bg-warn/5 p-6 sm:p-8' : ''}
+                  >
+                    <h2 id={`s-${s.kind}`} className={`flex items-center gap-2 text-2xl font-bold ${isLimit ? 'text-ink' : ''}`}>
+                      {isLimit && <AlertTriangle size={20} aria-hidden="true" className="text-warn" />}
+                      {s.title ? typeset(s.title[lang], lang) : d.project.headings[s.kind]}
+                    </h2>
+                    <div className="mt-4 max-w-prose space-y-4 text-[1.0625rem] leading-relaxed text-muted">
+                      {s.body[lang].map((para) => (
+                        <p key={para}>
+                          <Rich text={para} lang={lang} />
+                        </p>
+                      ))}
+                    </div>
+                  </section>
+                  {figs.map((f) => (
+                    <Figure key={f.src} fig={f} lang={lang} />
+                  ))}
+                  {i === 0 && p.demos?.includes('captioning') && <CaptionDemo lang={lang} />}
+                  {i === 0 && p.demos?.includes('bpe') && <BpeDemo lang={lang} />}
+                </Fragment>
               )
             })}
-            {p.demos?.includes('captioning') && <CaptionDemo lang={lang} />}
-            {p.demos?.includes('bpe') && <BpeDemo lang={lang} />}
-            {p.figures.length > 0 && (
+            {rest.length > 0 && (
               <div className="space-y-8">
-                {p.figures.map((f) => (
+                {rest.map((f) => (
                   <Figure key={f.src} fig={f} lang={lang} />
                 ))}
               </div>

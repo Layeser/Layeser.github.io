@@ -115,7 +115,11 @@ export interface Figure {
 
 export interface Section {
   kind: SectionKind
+  /** a heading written for this project; the generic heading of the kind otherwise */
+  title?: Bi
   body: Bi<Rich[]>
+  /** figures (by src) shown right after this section instead of at the end of the page */
+  figures?: string[]
 }
 
 /** Picture at the top of a card: one of the project's figures, or a replay of a real agent run. */
@@ -136,6 +140,8 @@ export interface Project {
   demos?: ('captioning' | 'bpe')[]
   title: Bi
   line: Bi
+  /** a sentence from the case study, set large at the top of the page */
+  lead?: Bi
   /** the single number on the card */
   headline: Metric
   /** extra context for the card number, e.g. "rules: 0.426" */

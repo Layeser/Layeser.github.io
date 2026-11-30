@@ -27,6 +27,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "Rare, costly, and it must explain itself", fr: "Rare, coûteuse, et elle doit s'expliquer" },
         body: {
           en: [
             "Card fraud is rare (0.25 % of transactions), expensive to miss, and expensive to over-flag: every false alert lands in an analyst's queue. The model also has to explain itself, and the explanation has to be computed the same way online and offline.",
@@ -38,6 +39,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'context',
+        title: { en: "A public rebuild of client work", fr: "La reconstruction publique d'un travail client" },
         body: {
           en: [
             'A public reconstruction, on synthetic data, of an architecture I built as a freelancer for a microfinance institution. No client code or data is used.',
@@ -49,6 +51,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "From features to an investigating agent", fr: "Des features à l'agent qui instruit les alertes" },
         body: {
           en: [
             'Point-in-time features (velocity, novelty, ratios) → LightGBM, compared with logistic regression and weighted expert rules → a real-time FastAPI service that returns its reasons: the rules fired and the top SHAP contributions.',
@@ -64,6 +67,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "On days the model never saw", fr: "Sur des jours que le modèle n'a jamais vus" },
+        figures: ["fraudguard/pr_curves", "fraudguard/drift_psi"],
         body: {
           en: [
             'Chronological split: train on days 30–90, thresholds on days 90–105, test on days 105–120 (71k transactions, 142 frauds). PR-AUC **0.905** for LightGBM against 0.644 for logistic regression and 0.426 for the expert rules.',
@@ -81,6 +86,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'decisions',
+        title: { en: "The LLM recommends, code decides", fr: "Le LLM recommande, le code décide" },
         body: {
           en: [
             '**The LLM recommends, code decides.** It cannot clear an alert above the block threshold, never blocks a card without a human, and every number it quotes must appear in a tool output: that number-tracing guardrail was added after the agent wrote "3.9×" for a 2.8× ratio.',
@@ -98,6 +104,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Blind spot and simplifications", fr: "Angle mort et simplifications" },
         body: {
           en: [
             '**Stealth fraud** (own device, home country, plausible amount) is caught 20 % of the time at the review threshold, and the agent inherits that blind spot: the 2 frauds it wrongly cleared are both stealth. Its value is triage and report-writing, not the final decision.',
@@ -144,6 +151,7 @@ export const projects: Project[] = [
       en: "A RAG over internal policies that cites its sources and refuses when the documents don't hold the answer.",
       fr: 'Un RAG sur des politiques internes qui cite ses sources et refuse de répondre quand les documents ne contiennent pas la réponse.',
     },
+    lead: { en: "A gold set written in the documents' wording would have hidden the main weakness: BM25 fell from 0.91 to 0.36 on paraphrases.", fr: "Un jeu de test écrit dans les mots des documents aurait caché la faiblesse principale : BM25 tombait de 0,91 à 0,36 sur les paraphrases." },
     headline: { value: 98.3, digits: 1, suffix: ' %', label: { en: 'answer accuracy on 58 reference questions (57/58)', fr: 'de réponses exactes sur 58 questions de référence (57/58)' } },
     headlineNote: { en: '100 % correct citations', fr: '100 % de citations correctes' },
     metrics: [
@@ -156,6 +164,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "A question in everyday French, an answer with its source", fr: "Une question en français courant, une réponse avec sa source" },
         body: {
           en: [
             'Employees of a fictional 400-person manufacturer ask questions in everyday French ("my work laptop vanished in the metro, who do I tell?") and need a short answer with a citation to the exact policy section. When the documents do not contain the answer, the assistant must say so instead of inventing one.',
@@ -167,6 +176,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "Retrieval, reranking, guardrails", fr: "Recherche, reranking, garde-fous" },
         body: {
           en: [
             'Structure-aware PDF chunking with contextual headers; BM25 + `bge-m3` dense retrieval fused by weighted RRF; `bge-reranker-v2-m3` cross-encoder; a strict grounding prompt with numbered citations checked against the retrieved chunks.',
@@ -182,6 +192,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "66 questions, traps included", fr: "66 questions, pièges compris" },
         body: {
           en: [
             'Answer accuracy **0.983** (57/58; 1.000 on questions phrased like the documents, 0.929 on paraphrases), citation accuracy **1.000**, 0 % of answerable questions refused, **8/8** unanswerable questions refused, faithfulness 0.948 per the judge.',
@@ -195,6 +206,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'lessons',
+        title: { en: "What paraphrases revealed", fr: "Ce que les paraphrases ont révélé" },
+        figures: ["rag-assistant/retrieval_ablation"],
         body: {
           en: [
             '**Paraphrases expose BM25.** Alone, it reached hit@1 0.91 on questions phrased like the documents and 0.36 on paraphrases. A gold set written in the documents\' wording would have hidden this.',
@@ -214,6 +227,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "What these numbers do not prove", fr: "Ce que ces chiffres ne prouvent pas" },
         body: {
           en: [
             'The corpus is small (10 documents, 52 chunks) and fictional, so retrieval is easier than on a real intranet; the paraphrase set is the main safeguard against over-optimism.',
@@ -250,6 +264,7 @@ export const projects: Project[] = [
       en: "A company assistant that answers employees and acts on company systems only after they approve, built without an agent framework.",
       fr: "Un assistant d'entreprise qui répond aux salariés et n'agit sur les systèmes qu'après leur accord, construit sans framework d'agents.",
     },
+    lead: { en: "A judge can be fooled by a fluent answer; a database row cannot.", fr: "Un juge peut se laisser convaincre par une réponse fluide ; une ligne de base de données, non." },
     headline: { value: 15, digits: 0, suffix: ' / 15', label: { en: 'company scenarios passed, checked in code', fr: "scénarios d'entreprise réussis, vérifiés par le code" } },
     headlineNote: { en: 'no LLM judge · Qwen 3.8 27B', fr: 'sans LLM juge · Qwen 3.8 27B' },
     metrics: [
@@ -262,6 +277,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "An assistant that acts", fr: "Un assistant qui agit" },
         body: {
           en: [
             "Employees ask the same questions all day (leave left, expense limits, a lost laptop, a meeting room) and some answers require an action on company systems. An assistant that acts must not invent a rule or an amount, must respect who may see what, and must never change anything without the employee's consent.",
@@ -273,6 +289,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'context',
+        title: { en: "Why no framework", fr: "Pourquoi sans framework" },
         body: {
           en: [
             'Atelier Nord is a fictional company with five employees in different roles, its policies and a SQLite database. Every building block of an agent is written by hand, in plain Python: frameworks such as LangChain or LangGraph hide the few ideas that make agents work, and the places where they fail.',
@@ -284,6 +301,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "The building blocks, written by hand", fr: "Les briques, écrites à la main" },
         body: {
           en: [
             'Tool calling: a typed, documented Python function becomes a tool; every call is validated before it runs, and errors go back to the model. A ReAct loop (think → call tools → observe) with a step budget.',
@@ -299,6 +317,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "15 scenarios, checked in code", fr: "15 scénarios, vérifiés par le code" },
         body: {
           en: [
             '15 scenarios of daily company life replayed with a real model. A scenario passes only if checks **in code** pass: the right tools were (or were not) called, the expected facts are in the answer, and the database is in the expected state afterwards. Qwen 3.8 27B passes **15 / 15**.',
@@ -314,6 +333,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'decisions',
+        title: { en: "Two lessons", fr: "Deux leçons" },
         body: {
           en: [
             "**Success is checked in code, never by an LLM judge.** A judge can be fooled by a fluent answer; a database row cannot.",
@@ -327,6 +347,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Known limits", fr: "Limites connues" },
         body: {
           en: [
             'Tool calling goes through a text protocol, which works with any chat model but costs tokens and depends on the model following the format; native function calling is more robust at scale. BM25 matches words, not meaning. Five fictional employees test behaviour, not scale, and plan-and-execute does not replan after seeing results.',
@@ -361,6 +382,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "From a sentence to a motion", fr: "D'une phrase à un mouvement" },
         body: {
           en: [
             'Describe a two-person interaction in English ("two people shake hands and then walk away") and retrieve the matching motion-capture sequences from a library of 6,018.',
@@ -372,6 +394,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'context',
+        title: { en: "1st of 13 on Kaggle", fr: "1er sur 13 sur Kaggle" },
         body: {
           en: [
             'A university data challenge on Kaggle (Université de Lille, Centrale Lille, IMT Nord Europe). Our team of three, **Recall@1**, finished **1st of 13** with 0.898 (2nd: 0.867, 3rd: 0.847). The score averages Recall@k for k = 1…10 weighted by 1/k, on hidden test data.',
@@ -383,6 +406,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "Two encoders, one shared space", fr: "Deux encodeurs, un espace commun" },
         body: {
           en: [
             'A CLIP-style dual encoder: a pretrained sentence encoder for the text, a 4-layer Transformer over the motion frames, both projected to 256 dimensions and trained with a symmetric InfoNCE loss and a learnable temperature. The three descriptions of each motion act as augmentation.',
@@ -394,6 +418,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Then a harder test: motions never seen", fr: "Puis un test plus dur : des mouvements jamais vus" },
+        figures: ["text-to-motion/training_vs_holdout"],
         body: {
           en: [
             "**Validation check.** Before rebuilding the pipeline, I checked whether the challenge's validation folders contained motions unseen in training: they shared their motions with the training set, so they measured recognition rather than generalisation. I therefore held out whole motions to measure it. The Kaggle leaderboard itself scores hidden test data.",
@@ -409,6 +435,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "What is still hard", fr: "Ce qui reste difficile" },
         body: {
           en: [
             'A gallery R@1 of 0.12 shows that fine-grained retrieval among hundreds of similar interactions is still hard. Next: early stopping at epoch 20, hard-negative mining, a larger text encoder.',
@@ -442,6 +469,7 @@ export const projects: Project[] = [
       en: '28-day forecasts for 30,490 product × store series, scored with the official competition metric.',
       fr: 'Des prévisions à 28 jours pour 30 490 séries produit × magasin, notées avec la métrique officielle de la compétition.',
     },
+    lead: { en: "Deep learning did not beat gradient boosting here, as in the competition itself; it still helps the blend, because its errors differ.", fr: "Le deep learning n'a pas battu le gradient boosting ici, comme dans la compétition elle-même ; il aide quand même le mélange, parce que ses erreurs sont différentes." },
     headline: { value: 0.555, digits: 3, label: { en: 'WRMSSE on the M5 evaluation period (lower is better)', fr: "WRMSSE sur la période d'évaluation M5 (plus bas = mieux)" } },
     headlineNote: { en: 'winner: 0.520 · seasonal naive: 0.847', fr: 'vainqueur : 0,520 · naïf saisonnier : 0,847' },
     metrics: [
@@ -454,6 +482,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "30,490 series, 28 days ahead", fr: "30 490 séries, 28 jours d'avance" },
         body: {
           en: [
             'Forecast the next 28 days of daily unit sales for 30,490 product × store series (3 states, 10 stores, 3,049 products) from sales history, a calendar (holidays, events, SNAP days) and weekly prices, scored with the official WRMSSE on the competition\'s real evaluation period, which is never used for any choice.',
@@ -465,6 +494,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "One global model, no leakage", fr: "Un modèle global, sans fuite" },
         body: {
           en: [
             'Every sales feature is at least 28 days old, so one global model forecasts the whole horizon without recursion or leakage. LightGBM with a Tweedie objective (suited to intermittent counts), and TiDE, the MLP encoder–decoder of Das et al. (TMLR 2023), implemented in PyTorch. The blend weight is chosen on the validation fold.',
@@ -478,6 +508,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Scored on the competition's real evaluation period", fr: "Évalué sur la vraie période d'évaluation de la compétition" },
+        figures: ["sales-forecasting/wrmsse", "sales-forecasting/levels"],
         body: {
           en: [
             'WRMSSE **0.555** for the blend, 0.561 for LightGBM, 0.774 for TiDE, against 0.847 for the seasonal naive benchmark; the M5 winner (5,558 teams) scored 0.520.',
@@ -491,6 +523,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Why not the winner's score", fr: "Pourquoi pas le score du gagnant" },
         body: {
           en: [
             'Deep learning did not beat gradient boosting here, as in the competition itself; TiDE still helps the blend because its errors differ. The gap to the winner comes from many per-store, per-horizon LightGBM models and careful ensembling, where this project uses one model per family.',
@@ -546,6 +579,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "Receipts in, JSON out", fr: "Des tickets en entrée, du JSON en sortie" },
         body: {
           en: [
             'Turn receipt text into structured JSON (items with name, quantity and price; subtotal, tax, service; total, cash, change) on the public CORD v2 benchmark: 800 training, 100 validation and 100 test receipts. The base model and the fine-tuned one get the same prompt, which describes the target schema.',
@@ -557,6 +591,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'approach',
+        title: { en: "LoRA on a laptop GPU", fr: "LoRA sur un GPU de portable" },
         body: {
           en: [
             'LoRA rank 16 on every attention and MLP projection of Qwen2.5-1.5B-Instruct, bf16, gradient checkpointing. The loss is computed on the answer tokens only, so the model learns to answer rather than to reproduce its input. After each epoch the model generates on the validation receipts and the best epoch is kept; the test set is scored once.',
@@ -570,6 +605,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Before and after fine-tuning", fr: "Avant et après le fine-tuning" },
+        figures: ["llm-finetuning/scores", "llm-finetuning/fields"],
         body: {
           en: [
             'Field F1 **0.543 → 0.870** on the test set; receipts with every field right **0 % → 45 %**; valid JSON 99 % for both. The fine-tuned model is also 4× faster (0.45 s vs 1.97 s per receipt), because it writes compact JSON instead of pretty-printing every key with null values.',
@@ -581,6 +618,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Read before comparing", fr: "À lire avant de comparer" },
         body: {
           en: [
             "Not comparable with Donut's published CORD F1: Donut reads the image, while here the model reads text rebuilt from the annotated words. Sub-items (options listed under a dish) remain weak, with a recall of 0.19 for their names.",
@@ -638,6 +676,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "100 categories, and when to trust the model", fr: "100 catégories, et quand faire confiance au modèle" },
         body: {
           en: [
             'Assign each e-commerce product (title, description, brand, colour; mostly French) to one of 100 leaf categories of a 184-node taxonomy, and decide when the prediction is safe enough to publish without a human. It started as a technical-assignment notebook and became a package with validation, two models, hierarchical metrics, routing, an API and tests.',
@@ -649,6 +688,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "The cheap model won", fr: "Le modèle le plus simple a gagné" },
+        figures: ["product-categorisation/coverage_accuracy"],
         body: {
           en: [
             'On the official test set (7,631 products): TF-IDF + linear SVM reaches accuracy **0.869** and macro-F1 0.839, ahead of the notebook baseline (0.842) and of XLM-RoBERTa fine-tuned for 6 epochs (0.849). Product titles are short and full of brands, model numbers and units, where character n-grams are hard to beat.',
@@ -662,6 +703,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'decisions',
+        title: { en: "Checks along the way", fr: "Vérifications en chemin" },
         body: {
           en: [
             '**Leakage checked**: 131 test products share an exact title with a training product; scores without them are identical (0.8693 vs 0.8691).',
@@ -677,6 +719,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Data that is not mine to share", fr: "Des données que je ne peux pas partager" },
         body: {
           en: [
             'The dataset belongs to the assignment provider and is not public, so the trained TF-IDF model is shared on request only (its vocabulary contains words from the private data).',
@@ -710,6 +753,7 @@ export const projects: Project[] = [
       en: 'Learn which 5 items to show from clicks alone, online, and serve the policy behind an API.',
       fr: 'Apprendre en ligne, à partir des seuls clics, quels 5 articles afficher, et servir la politique derrière une API.',
     },
+    lead: { en: "Forgetting old evidence, the textbook answer to a changing catalogue, did not help. The result stays in the benchmark.", fr: "Oublier les anciennes observations, la réponse classique à un catalogue qui change, n'a pas aidé. Le résultat reste dans le benchmark." },
     headline: { value: 99, digits: 0, suffix: ' %', label: { en: 'of the optimal click rate (Thompson sampling)', fr: 'du taux de clic optimal (Thompson sampling)' } },
     headlineNote: { en: '3× random ranking', fr: '3× un classement aléatoire' },
     metrics: [
@@ -721,6 +765,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "Learning from clicks alone", fr: "Apprendre des seuls clics" },
         body: {
           en: [
             'Which 5 products should a page show when click-through rates are unknown and the catalogue changes? Users scan top-down and click the first attractive item: items below a click were never seen, so treating "not clicked" as "not attractive" would bias every estimate.',
@@ -732,6 +777,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "20,000 simulated users", fr: "20 000 utilisateurs simulés" },
+        figures: ["ranking-bandits/regret_stationary", "ranking-bandits/regret_popularity_shift"],
         body: {
           en: [
             '20,000 users, 10 seeds, 95 % confidence bands, 100 items, top-5 list. Cascade Thompson sampling loses **718** clicks and reaches **99 %** of the optimal click rate, 3× random ranking. KL-UCB cuts UCB1\'s regret by 3.5×; ε-greedy looks good on a stable catalogue but suffers most from a popularity shift (+50 % regret).',
@@ -745,6 +792,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "A negative result, kept on purpose", fr: "Un résultat négatif, gardé exprès" },
         body: {
           en: [
             '**Negative result, kept on purpose**: "forgetting" old evidence, the textbook answer to non-stationarity, did not help. With 100 items and 1–5 observations per user, every discount tried forgot faster than it learned; plain Thompson sampling re-adapted on its own. All results come from simulation.',
@@ -800,6 +848,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'problem',
+        title: { en: "What does “similar” mean?", fr: "Que veut dire « similaire » ?" },
         body: {
           en: [
             '"Show me images like this one" depends almost entirely on the image representation. Gallery: CIFAR-10 train (50,000 images); queries: CIFAR-10 test (10,000). Labels are used only to score, never to train the encoders.',
@@ -811,6 +860,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Four representations, one search engine", fr: "Quatre représentations, un seul moteur" },
+        figures: ["visual-search/comparison"],
         body: {
           en: [
             '**Reconstruction is not similarity**: the autoencoder barely beats raw pixels (P@10 0.349 vs 0.338). **Self-supervision closes most of the gap**: SimCLR learns from unlabelled images in 26 minutes on a laptop GPU and doubles precision (0.676). **Transfer still wins here** (0.766), because CIFAR objects look like ImageNet; that would not hold for medical or industrial images.',
@@ -824,6 +875,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'decisions',
+        title: { en: "The detail that mattered", fr: "Le détail qui comptait" },
         body: {
           en: [
             "**Per-image augmentation on the GPU.** torchvision's batch transforms draw one random crop per batch, which starves the contrastive task; the project vectorises crop, flip, colour jitter and grayscale with independent parameters per image, checked by a test.",
@@ -835,6 +887,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "A method, not a product", fr: "Une méthode, pas un produit" },
         body: {
           en: [
             'CIFAR images are 32×32, so this shows the method rather than a product; class membership is only a proxy for "similar", and a real product would also measure clicks.',
@@ -879,6 +932,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'approach',
+        title: { en: "Three papers, one backbone", fr: "Trois articles, un seul backbone" },
         body: {
           en: [
             'R-CNN, Fast R-CNN and Faster R-CNN on the same ImageNet-pretrained ResNet-50, so the comparison isolates the detection design. Train on VOC 2007 trainval minus a 300-image holdout used for every choice; test once on the 4,952 VOC 2007 test images with the 11-point VOC metric; evaluation checked with an oracle (ground-truth boxes give mAP 1.0).',
@@ -890,6 +944,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Each generation more accurate, and faster", fr: "Chaque génération plus précise, et plus rapide" },
+        figures: ["two-stage-detectors/speed_accuracy"],
         body: {
           en: [
             'Each generation is both more accurate and faster: R-CNN 62.5 % at 1.01 s per image plus Selective Search, Fast R-CNN 67.2 %, Faster R-CNN **71.7 %** at **0.08 s** per image, against 69.9 % in the paper.',
@@ -901,6 +957,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Departures from the papers", fr: "Écarts avec les articles" },
         body: {
           en: [
             'The papers used VGG-16; ResNet-50 explains part of the margin. R-CNN uses a jointly trained softmax head instead of the paper\'s SVMs, and RoIAlign replaces RoIPool (both departures are documented).',
@@ -949,6 +1006,7 @@ export const projects: Project[] = [
     sections: [
       {
         kind: 'approach',
+        title: { en: "Fourteen models, from the maths", fr: "Quatorze modèles, à partir des maths" },
         body: {
           en: [
             'Linear and logistic regression, k-NN, naive Bayes, CART, k-means and PCA in NumPy; autoencoder, VAE, LeNet and ResNet-18 in PyTorch; a small EN→FR Transformer with greedy and beam-search decoding. Every update rule is written out.',
@@ -964,6 +1022,8 @@ export const projects: Project[] = [
       },
       {
         kind: 'results',
+        title: { en: "Checked first, then measured", fr: "Vérifié d'abord, mesuré ensuite" },
+        figures: ["ml-from-scratch/captioning_examples", "ml-from-scratch/captioning_bleu", "ml-from-scratch/bpe_compression"],
         body: {
           en: [
             'Writing an algorithm from the maths only counts if it gives the right answer: 62 tests compare each classical model with scikit-learn under explicit tolerances, check BLEU against NLTK, and make each deep model learn a tiny dataset perfectly.',
@@ -979,6 +1039,7 @@ export const projects: Project[] = [
       },
       {
         kind: 'limitations',
+        title: { en: "Teaching code", fr: "Du code pédagogique" },
         body: {
           en: [
             'Teaching code, not a library: small models, small datasets, pure-Python tokenizer. The captioner was trained on 6,000 photos, so it miscounts and sometimes writes fluent nonsense; the project page shows these failures next to the successes.',
