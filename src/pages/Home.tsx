@@ -1,4 +1,4 @@
-import { ArrowRight, Download, FileText, FlaskConical, Lock } from 'lucide-react'
+import { ArrowRight, Check, Download, FileText, Lock, Wrench } from 'lucide-react'
 import { Github, Linkedin } from '../components/brand'
 import { Link } from 'react-router-dom'
 import { EmailActions, ExternalLink, MetricValue, Section, SectionTitle } from '../components/bits'
@@ -82,37 +82,103 @@ function Hero({ lang }: { lang: Lang }) {
   )
 }
 
+/** A real run from the agent's evaluation (scenario "book_room"), replayed as it happened. */
+function AgentTrace({ lang }: { lang: Lang }) {
+  const step = 'flex items-center gap-2 rounded-lg border border-line bg-bg/60 px-3 py-1.5'
+  return (
+    <figure className="flex h-full flex-col justify-center gap-2 p-4 font-mono text-[0.72rem] leading-snug" lang="en">
+      <p className="self-end rounded-xl rounded-br-sm bg-accent/15 px-3 py-2 text-ink">Book the Verrière room on 2026-12-03 from 10:00 to 11:00.</p>
+      <p className={step}>
+        <Wrench size={12} aria-hidden="true" className="text-accent" />
+        <span className="text-muted">room_availability</span>
+        <Check size={12} aria-hidden="true" className="ml-auto text-emerald-500" />
+      </p>
+      <p className={step}>
+        <Wrench size={12} aria-hidden="true" className="text-accent" />
+        <span className="text-muted">book_room</span>
+        <span className="ml-auto rounded bg-amber-500/15 px-1.5 text-amber-800 dark:text-amber-400">approved by Julien</span>
+      </p>
+      <p className="self-start rounded-xl rounded-bl-sm border border-line bg-surface px-3 py-2 text-ink">
+        Done! The Verrière room (Lille) is booked for 2026-12-03 from 10:00 to 11:00 (booking #1).
+      </p>
+      <figcaption className="sr-only">{lang === 'fr' ? "Rejeu d'une exécution réelle de l'évaluation" : 'Replay of a real evaluation run'}</figcaption>
+    </figure>
+  )
+}
+
+function CardCover({ p, lang, tall }: { p: Project; lang: Lang; tall: boolean }) {
+  const c = p.cover
+  if (!c) return null
+  const frame = `overflow-hidden rounded-xl border border-line ${tall ? 'h-full min-h-56' : 'h-48'}`
+  if (c.kind === 'trace')
+    return (
+      <div className="min-h-48 overflow-hidden rounded-xl border border-line bg-raised/40">
+        <AgentTrace lang={lang} />
+      </div>
+    )
+  const fig = p.figures.find((f) => f.src === c.src)
+  return (
+    <div className={`${frame} ${c.fit === 'contain' ? 'bg-white p-2' : 'bg-raised'}`}>
+      <picture>
+        <source srcSet={`/figures/${c.src}.webp`} type="image/webp" />
+        <img
+          src={`/figures/${c.src}.png`}
+          width={c.width}
+          height={c.height}
+          alt={fig ? fig.alt[lang] : ''}
+          loading="lazy"
+          decoding="async"
+          className={`h-full w-full ${c.fit === 'contain' ? 'object-contain' : 'object-cover object-top'} transition-transform duration-500 group-hover:scale-[1.02]`}
+        />
+      </picture>
+    </div>
+  )
+}
+
 function ProjectCard({ p, lang, big }: { p: Project; lang: Lang; big: boolean }) {
   const d = dictionaries[lang]
+  const wide = Boolean(p.wide)
   return (
-    <li className="group relative flex flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent/50">
-      <p className="eyebrow mb-4 flex items-center gap-2">
-        <FlaskConical size={13} aria-hidden="true" />
-        {d.work.personal}
-      </p>
-      <h3 className={`font-bold ${big ? 'text-2xl' : 'text-xl'}`}>
-        <Link to={projectPath(lang, p.slug)} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
-          {typeset(p.title[lang], lang)}
-        </Link>
-      </h3>
-      <p className="mt-2 leading-relaxed text-muted">{typeset(p.line[lang], lang)}</p>
-      <div className="mt-6">
-        <MetricValue metric={p.headline} lang={lang} className={`${big ? 'text-4xl' : 'text-3xl'} font-medium text-ink`} />
-        <p className="mt-1 text-sm text-muted">
-          <Rich text={p.headline.label[lang]} lang={lang} />
+    <li
+      className={`group relative flex flex-col rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-xl hover:shadow-accent/5 ${
+        wide ? 'md:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-[1fr_1.15fr] lg:gap-8' : ''
+      }`}
+    >
+      {(big || wide) && (
+        <div className={wide ? 'mb-6 lg:order-2 lg:mb-0' : 'mb-6'}>
+          <CardCover p={p} lang={lang} tall={wide} />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col">
+        <p className="eyebrow mb-3 flex items-center gap-2 !text-accent">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+          {typeset(p.domain[lang], lang)}
+          <span className="sr-only"> · {d.work.personal}</span>
         </p>
-        <p className="mt-0.5 font-mono text-xs text-faint">{typeset(p.headlineNote[lang], lang)}</p>
+        <h3 className={`font-bold ${big || wide ? 'text-2xl' : 'text-xl'}`}>
+          <Link to={projectPath(lang, p.slug)} className="after:absolute after:inset-0 after:rounded-2xl focus-visible:outline-none">
+            {typeset(p.title[lang], lang)}
+          </Link>
+        </h3>
+        <p className="mt-2 leading-relaxed text-muted">{typeset(p.line[lang], lang)}</p>
+        <div className="mt-6">
+          <MetricValue metric={p.headline} lang={lang} className={`${big || wide ? 'text-4xl' : 'text-3xl'} font-medium text-ink`} />
+          <p className="mt-1 text-sm text-muted">
+            <Rich text={p.headline.label[lang]} lang={lang} />
+          </p>
+          <p className="mt-0.5 font-mono text-xs text-faint">{typeset(p.headlineNote[lang], lang)}</p>
+        </div>
+        <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={d.project.stack}>
+          {p.stack.slice(0, big || wide ? 6 : 4).map((s) => (
+            <li key={s} className="chip">
+              {s}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-auto pt-6 text-sm font-semibold text-accent" aria-hidden="true">
+          {d.work.read} <ArrowRight size={14} className="inline align-[-2px] transition-transform group-hover:translate-x-0.5" />
+        </p>
       </div>
-      <ul className="mt-6 flex flex-wrap gap-1.5" aria-label={d.project.stack}>
-        {p.stack.slice(0, big ? 6 : 4).map((s) => (
-          <li key={s} className="chip">
-            {s}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-auto pt-6 text-sm font-semibold text-accent" aria-hidden="true">
-        {d.work.read} <ArrowRight size={14} className="inline align-[-2px] transition-transform group-hover:translate-x-0.5" />
-      </p>
     </li>
   )
 }

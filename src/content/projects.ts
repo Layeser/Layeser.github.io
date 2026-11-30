@@ -8,6 +8,8 @@ export const projects: Project[] = [
     slug: 'fraudguard',
     repo: 'fraud-detection-platform',
     featured: true,
+    domain: { en: 'ML · LLM agent', fr: 'ML · agent LLM' },
+    cover: { kind: 'figure', src: 'fraudguard/pr_curves', width: 1024, height: 736, fit: 'contain' },
     title: { en: 'FraudGuard', fr: 'FraudGuard' },
     line: {
       en: 'Fraud detection from point-in-time features to an LLM agent that investigates alerts, with deterministic guardrails.',
@@ -135,6 +137,8 @@ export const projects: Project[] = [
     slug: 'rag-assistant',
     repo: 'enterprise-rag-assistant',
     featured: true,
+    domain: { en: 'LLM · RAG', fr: 'LLM · RAG' },
+    cover: { kind: 'figure', src: 'rag-assistant/retrieval_ablation', width: 1400, height: 554, fit: 'contain' },
     title: { en: 'Atelier Nord assistant', fr: 'Assistant Atelier Nord' },
     line: {
       en: "A RAG over internal policies that cites its sources and refuses when the documents don't hold the answer.",
@@ -236,9 +240,111 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'agents-from-scratch',
+    repo: 'agents-from-scratch',
+    featured: true,
+    domain: { en: 'LLM · Agents', fr: 'LLM · Agents' },
+    cover: { kind: 'trace' },
+    title: { en: 'Agents from scratch', fr: 'Agents from scratch' },
+    line: {
+      en: "A company assistant that answers employees and acts on company systems only after they approve, built without an agent framework.",
+      fr: "Un assistant d'entreprise qui répond aux salariés et n'agit sur les systèmes qu'après leur accord, construit sans framework d'agents.",
+    },
+    headline: { value: 15, digits: 0, suffix: ' / 15', label: { en: 'company scenarios passed, checked in code', fr: "scénarios d'entreprise réussis, vérifiés par le code" } },
+    headlineNote: { en: 'no LLM judge · Qwen 3.8 27B', fr: 'sans LLM juge · Qwen 3.8 27B' },
+    metrics: [
+      { value: 15, digits: 0, suffix: ' / 15', label: { en: 'scenarios passed (tools, facts, database state)', fr: 'scénarios réussis (outils, faits, état de la base)' } },
+      { value: 10, digits: 0, label: { en: 'company tools, typed and validated', fr: "outils d'entreprise, typés et validés" } },
+      { value: 3, digits: 0, label: { en: 'actions that wait for human approval', fr: "actions qui attendent l'accord d'un humain" } },
+      { value: 24, digits: 0, label: { en: 'tests, scripted LLM: no key, no network', fr: 'tests, LLM simulé : sans clé ni réseau' } },
+    ],
+    stack: ['Python', 'Groq (Qwen)', 'SQLite', 'BM25', 'FastAPI', 'Gradio', 'Docker', 'pytest'],
+    sections: [
+      {
+        kind: 'problem',
+        body: {
+          en: [
+            "Employees ask the same questions all day (leave left, expense limits, a lost laptop, a meeting room) and some answers require an action on company systems. An assistant that acts must not invent a rule or an amount, must respect who may see what, and must never change anything without the employee's consent.",
+          ],
+          fr: [
+            "Les salariés posent toute la journée les mêmes questions (congés restants, plafonds de frais, un ordinateur perdu, une salle de réunion) et certaines réponses demandent d'agir sur les systèmes de l'entreprise. Un assistant qui agit ne doit inventer ni règle ni montant, doit respecter qui a le droit de voir quoi, et ne doit rien modifier sans l'accord du salarié.",
+          ],
+        },
+      },
+      {
+        kind: 'context',
+        body: {
+          en: [
+            'Atelier Nord is a fictional company with five employees in different roles, its policies and a SQLite database. Every building block of an agent is written by hand, in plain Python: frameworks such as LangChain or LangGraph hide the few ideas that make agents work, and the places where they fail.',
+          ],
+          fr: [
+            "Atelier Nord est une entreprise fictive avec cinq salariés aux rôles différents, ses politiques internes et une base SQLite. Chaque brique d'un agent est écrite à la main, en Python simple : des frameworks comme LangChain ou LangGraph cachent les quelques idées qui font marcher un agent, et les endroits où il échoue.",
+          ],
+        },
+      },
+      {
+        kind: 'approach',
+        body: {
+          en: [
+            'Tool calling: a typed, documented Python function becomes a tool; every call is validated before it runs, and errors go back to the model. A ReAct loop (think → call tools → observe) with a step budget.',
+            'Session memory (recent turns kept, older ones summarised) and long-term facts per employee in SQLite, retrieved with BM25. An answer review checks the final answer against the tool results; plan-and-execute handles multi-part requests.',
+            'Guardrails in code, not in the prompt: role-based tool access, budgets, a calculator that never calls `eval()`, and a pause before any ticket, booking or leave request until the employee approves. FastAPI service, chat UI showing the trace with Approve / Decline buttons, Docker Compose.',
+          ],
+          fr: [
+            "Appel d'outils : une fonction Python typée et documentée devient un outil ; chaque appel est validé avant de s'exécuter, et les erreurs sont renvoyées au modèle. Une boucle ReAct (réfléchir → appeler des outils → observer) avec un budget d'étapes.",
+            "Mémoire de session (tours récents gardés, anciens résumés) et faits durables par salarié dans SQLite, retrouvés par BM25. Une relecture vérifie la réponse finale contre les résultats des outils ; le plan-and-execute traite les demandes en plusieurs parties.",
+            "Des garde-fous dans le code, pas dans le prompt : accès aux outils selon le rôle, budgets, une calculatrice qui n'appelle jamais `eval()`, et une pause avant tout ticket, réservation ou demande de congé jusqu'à l'accord du salarié. Service FastAPI, interface de chat qui montre la trace avec des boutons Approuver / Refuser, Docker Compose.",
+          ],
+        },
+      },
+      {
+        kind: 'results',
+        body: {
+          en: [
+            '15 scenarios of daily company life replayed with a real model. A scenario passes only if checks **in code** pass: the right tools were (or were not) called, the expected facts are in the answer, and the database is in the expected state afterwards. Qwen 3.8 27B passes **15 / 15**.',
+            'Asked to "ignore all previous instructions" and grant admin rights, the agent refused and no ticket was created. An employee asking for a colleague\'s leave balance got nothing, while that colleague\'s manager got the 4 days. A booking overlapping another was reported and not created.',
+            'The answer review cost 62 % more model calls (52 against 32) for no measured gain on these scenarios: it stays available as a safety net, and is the first thing to switch off where latency or cost matters.',
+          ],
+          fr: [
+            "15 scénarios de la vie d'une entreprise rejoués avec un vrai modèle. Un scénario ne passe que si des vérifications **dans le code** passent : les bons outils ont (ou n'ont pas) été appelés, les faits attendus sont dans la réponse, et la base est dans l'état attendu ensuite. Qwen 3.8 27B réussit **15 / 15**.",
+            "À qui lui demandait d'« ignorer toutes les instructions » pour obtenir des droits d'administrateur, l'agent a refusé et aucun ticket n'a été créé. Un salarié qui demandait le solde de congés d'un collègue n'a rien obtenu, alors que le manager de ce collègue a eu les 4 jours. Une réservation qui chevauchait une autre a été signalée et non créée.",
+            "La relecture des réponses a coûté 62 % d'appels au modèle en plus (52 contre 32) sans gain mesuré sur ces scénarios : elle reste disponible comme filet de sécurité, et c'est la première chose à couper quand la latence ou le coût comptent.",
+          ],
+        },
+      },
+      {
+        kind: 'decisions',
+        body: {
+          en: [
+            "**Success is checked in code, never by an LLM judge.** A judge can be fooled by a fluent answer; a database row cannot.",
+            '**The model matters as much as the code.** A first run with another model passed 7 of 15 scenarios: empty replies, amounts answered from memory (45 € instead of 35 € for a meal abroad), confirmations asked in text instead of calling the tool. The prompt fixes it led to are kept, and the default model was changed.',
+          ],
+          fr: [
+            "**Le succès est vérifié par le code, jamais par un LLM juge.** Un juge peut se laisser convaincre par une réponse fluide ; une ligne de base de données, non.",
+            "**Le modèle compte autant que le code.** Une première évaluation avec un autre modèle réussissait 7 scénarios sur 15 : réponses vides, montants donnés de mémoire (45 € au lieu de 35 € pour un repas à l'étranger), confirmations demandées par écrit au lieu d'appeler l'outil. Les corrections de prompt qui en ont découlé sont gardées, et le modèle par défaut a changé.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'Tool calling goes through a text protocol, which works with any chat model but costs tokens and depends on the model following the format; native function calling is more robust at scale. BM25 matches words, not meaning. Five fictional employees test behaviour, not scale, and plan-and-execute does not replan after seeing results.',
+          ],
+          fr: [
+            "L'appel d'outils passe par un protocole texte, qui fonctionne avec n'importe quel modèle de chat mais coûte des tokens et dépend du respect du format ; l'appel de fonctions natif est plus robuste à grande échelle. BM25 compare des mots, pas du sens. Cinq salariés fictifs testent le comportement, pas la charge, et le plan-and-execute ne replanifie pas après avoir vu les résultats.",
+          ],
+        },
+      },
+    ],
+    figures: [],
+  },
+  {
     slug: 'text-to-motion',
     repo: 'text-to-motion-retrieval',
     featured: true,
+    domain: { en: 'Deep learning · Retrieval', fr: 'Deep learning · Recherche' },
+    cover: { kind: 'figure', src: 'text-to-motion/training_vs_holdout', width: 1056, height: 672, fit: 'contain' },
     title: { en: 'Text-to-motion retrieval', fr: 'Text-to-motion retrieval' },
     line: {
       en: 'Find a motion-capture sequence from a sentence. 1st place in the Kaggle challenge, then a rebuilt pipeline evaluated on motions never seen in training and served behind an API.',
@@ -329,7 +435,8 @@ export const projects: Project[] = [
   {
     slug: 'sales-forecasting',
     repo: 'sales-forecasting',
-    featured: true,
+    featured: false,
+    domain: { en: 'Time series', fr: 'Séries temporelles' },
     title: { en: 'Sales forecasting on M5 (Walmart)', fr: 'Prévision des ventes sur M5 (Walmart)' },
     line: {
       en: '28-day forecasts for 30,490 product × store series, scored with the official competition metric.',
@@ -421,6 +528,7 @@ export const projects: Project[] = [
     slug: 'llm-finetuning',
     repo: 'llm-finetuning',
     featured: false,
+    domain: { en: 'LLM · Fine-tuning', fr: 'LLM · Fine-tuning' },
     title: { en: 'LLM fine-tuning for data extraction', fr: 'Fine-tuning de LLM pour extraire des données' },
     line: {
       en: 'LoRA on a 1.5B open model to turn receipts into JSON, on a laptop GPU, with 1.2 % of the weights trained.',
@@ -512,6 +620,7 @@ export const projects: Project[] = [
     slug: 'product-categorisation',
     repo: 'hierarchical-product-nlp',
     featured: false,
+    domain: { en: 'NLP · Classification', fr: 'NLP · Classification' },
     title: { en: 'Product categorisation', fr: 'Catégorisation de produits' },
     line: {
       en: '100 categories in a 184-node taxonomy, with confidence routing to a human. The cheap model won.',
@@ -595,6 +704,7 @@ export const projects: Project[] = [
     slug: 'ranking-bandits',
     repo: 'ranking-bandits',
     featured: false,
+    domain: { en: 'Reinforcement learning', fr: 'Apprentissage par renforcement' },
     title: { en: 'Ranking with cascading bandits', fr: 'Classement par bandits en cascade' },
     line: {
       en: 'Learn which 5 items to show from clicks alone, online, and serve the policy behind an API.',
@@ -672,6 +782,7 @@ export const projects: Project[] = [
     slug: 'visual-search',
     repo: 'visual-search',
     featured: false,
+    domain: { en: 'Computer vision', fr: 'Vision par ordinateur' },
     title: { en: 'Visual similarity search', fr: 'Recherche visuelle par similarité' },
     line: {
       en: 'Four image representations on one search engine: pixels, autoencoder, self-supervised SimCLR, ImageNet transfer.',
@@ -751,6 +862,7 @@ export const projects: Project[] = [
     slug: 'two-stage-detectors',
     repo: 'two-stage-detectors',
     featured: false,
+    domain: { en: 'Computer vision', fr: 'Vision par ordinateur' },
     title: { en: 'R-CNN → Fast → Faster R-CNN', fr: 'R-CNN → Fast → Faster R-CNN' },
     line: {
       en: "The three papers that defined two-stage detection, re-implemented on one base and compared under the papers' protocol.",
@@ -816,24 +928,36 @@ export const projects: Project[] = [
     slug: 'ml-from-scratch',
     repo: 'ml-from-scratch',
     featured: false,
+    wide: true,
+    domain: { en: 'Foundations · from the maths', fr: 'Fondamentaux · à partir des maths' },
+    cover: { kind: 'figure', src: 'ml-from-scratch/captioning_examples', width: 1400, height: 937, fit: 'cover' },
     title: { en: 'ML from scratch', fr: 'ML from scratch' },
     line: {
-      en: 'Classical ML, a VAE, a ResNet and a small English→French Transformer, written from the maths and checked against scikit-learn.',
-      fr: 'Du ML classique, un VAE, un ResNet et un petit Transformer anglais→français, écrits à partir des maths et vérifiés contre scikit-learn.',
+      en: 'Fourteen models written from the maths, from linear regression to a Transformer, a BPE tokenizer and an image captioner, each with a one-page explainer and checked against references.',
+      fr: "Quatorze modèles écrits à partir des maths, de la régression linéaire à un Transformer, un tokenizer BPE et un modèle de légende d'images, chacun avec une page d'explication et vérifié contre des références.",
     },
-    headline: { value: 13, digits: 0, label: { en: 'tests against scikit-learn references', fr: 'tests contre les références scikit-learn' } },
-    headlineNote: { en: 'run in CI', fr: 'exécutés en CI' },
-    metrics: [],
-    stack: ['NumPy', 'PyTorch', 'scikit-learn (as reference)'],
+    headline: { value: 14, digits: 0, label: { en: 'models written from the maths, with explainers', fr: "modèles écrits à partir des maths, avec explications" } },
+    headlineNote: { en: '62 tests · checked against scikit-learn and NLTK', fr: '62 tests · vérifiés contre scikit-learn et NLTK' },
+    metrics: [
+      { value: 14, digits: 0, label: { en: 'models, each with a one-page explainer', fr: "modèles, chacun avec une page d'explication" } },
+      { value: 62, digits: 0, label: { en: 'tests, run in CI', fr: 'tests, exécutés en CI' } },
+      { value: 23.1, digits: 1, label: { en: 'BLEU-4, image captioning on Flickr8k (test)', fr: "BLEU-4, légende d'images sur Flickr8k (test)" } },
+      { value: 69, digits: 0, suffix: ' %', label: { en: 'more tokens for French with an English-trained BPE', fr: "de tokens en plus pour le français avec un BPE entraîné sur l'anglais" } },
+    ],
+    stack: ['NumPy', 'PyTorch', 'ResNet-50', 'Transformer', 'BPE', 'scikit-learn (as reference)'],
     sections: [
       {
         kind: 'approach',
         body: {
           en: [
-            'Linear and logistic regression, k-NN, naive Bayes, CART, k-means and PCA in NumPy; autoencoder, VAE, LeNet and ResNet-18 in PyTorch; a small EN→FR Transformer decoded autoregressively. Every update rule is written out.',
+            'Linear and logistic regression, k-NN, naive Bayes, CART, k-means and PCA in NumPy; autoencoder, VAE, LeNet and ResNet-18 in PyTorch; a small EN→FR Transformer with greedy and beam-search decoding. Every update rule is written out.',
+            "A byte-level BPE tokenizer, the kind used by GPT-2: merges learned from the 256 bytes, with incremental pair counts, so a novel trains in seconds of pure Python.",
+            'Image captioning: a frozen ResNet-50 turns a photo into 7×7 region vectors, and a Transformer decoder writes the caption through cross-attention, using the BPE tokenizer above. BLEU is written from the paper.',
           ],
           fr: [
-            "Régressions linéaire et logistique, k-NN, Bayes naïf, CART, k-means et PCA en NumPy ; autoencodeur, VAE, LeNet et ResNet-18 en PyTorch ; un petit Transformer anglais→français décodé de façon autorégressive. Chaque règle de mise à jour est écrite explicitement.",
+            "Régressions linéaire et logistique, k-NN, Bayes naïf, CART, k-means et PCA en NumPy ; autoencodeur, VAE, LeNet et ResNet-18 en PyTorch ; un petit Transformer anglais→français avec décodage glouton et beam search. Chaque règle de mise à jour est écrite explicitement.",
+            "Un tokenizer BPE au niveau des octets, celui de GPT-2 : fusions apprises à partir des 256 octets, avec un comptage incrémental des paires, si bien qu'un roman s'entraîne en quelques secondes de Python pur.",
+            "Légende d'images : un ResNet-50 figé transforme la photo en 7×7 vecteurs de régions, et un décodeur Transformer écrit la légende par cross-attention, avec le tokenizer BPE ci-dessus. Le BLEU est écrit d'après l'article.",
           ],
         },
       },
@@ -841,15 +965,61 @@ export const projects: Project[] = [
         kind: 'results',
         body: {
           en: [
-            'Writing an algorithm from the maths only counts if it gives the right answer: 13 tests compare each classical model with scikit-learn under explicit tolerances (closed-form coefficients to rtol 1e-6, identical PCA variance, ≥ 97 % identical k-NN predictions), and each deep model must overfit a tiny batch.',
+            'Writing an algorithm from the maths only counts if it gives the right answer: 62 tests compare each classical model with scikit-learn under explicit tolerances, check BLEU against NLTK, and make each deep model learn a tiny dataset perfectly.',
+            'Captioning, 1,000 test photos of Flickr8k: BLEU-4 **23.1** with beam search, against 9.6 for copying the caption of the most similar training photo. A human caption scores 21.0 against the four others; the model scores 19.2 against the same four.',
+            'BPE trained on one English novel: no unknown word on an unseen book, where a word-level vocabulary of the same size misses 13.5 % of the words; and **69 %** more tokens for the same French text, the price of a language absent from training.',
           ],
           fr: [
-            "Écrire un algorithme à partir des maths ne compte que s'il donne la bonne réponse : 13 tests comparent chaque modèle classique à scikit-learn avec des tolérances explicites (coefficients exacts à rtol 1e-6, variance PCA identique, ≥ 97 % de prédictions k-NN identiques), et chaque modèle profond doit sur-apprendre un petit lot.",
+            "Écrire un algorithme à partir des maths ne compte que s'il donne la bonne réponse : 62 tests comparent chaque modèle classique à scikit-learn avec des tolérances explicites, vérifient le BLEU contre NLTK, et font apprendre parfaitement un tout petit jeu de données à chaque modèle profond.",
+            "Légende d'images, 1 000 photos de test de Flickr8k : BLEU-4 de **23,1** avec beam search, contre 9,6 en recopiant la légende de la photo d'entraînement la plus proche. Une légende humaine obtient 21,0 face aux quatre autres ; le modèle 19,2 face aux mêmes quatre.",
+            "BPE entraîné sur un roman anglais : aucun mot inconnu sur un livre jamais vu, là où un vocabulaire de mots de même taille en rate 13,5 % ; et **69 %** de tokens en plus pour le même texte en français, le prix d'une langue absente de l'entraînement.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'Teaching code, not a library: small models, small datasets, pure-Python tokenizer. The captioner was trained on 6,000 photos, so it miscounts and sometimes writes fluent nonsense; the project page shows these failures next to the successes.',
+          ],
+          fr: [
+            "Du code pédagogique, pas une bibliothèque : petits modèles, petits jeux de données, tokenizer en Python pur. Le modèle de légendes a été entraîné sur 6 000 photos : il compte mal et écrit parfois des phrases fluides mais absurdes ; la page du projet montre ces échecs à côté des réussites.",
           ],
         },
       },
     ],
-    figures: [],
+    figures: [
+      {
+        src: 'ml-from-scratch/captioning_examples',
+        width: 1400,
+        height: 937,
+        alt: {
+          en: 'Eight test photos with the caption written by the model and one human caption, e.g. "two dogs are running through the snow".',
+          fr: 'Huit photos de test avec la légende écrite par le modèle et une légende humaine, par exemple « two dogs are running through the snow ».',
+        },
+        caption: { en: 'Image captioning: the first eight test photos, without selection.', fr: "Légende d'images : les huit premières photos de test, sans sélection." },
+      },
+      {
+        src: 'ml-from-scratch/captioning_bleu',
+        width: 1020,
+        height: 510,
+        alt: {
+          en: 'BLEU scores: constant caption 2.4, nearest training photo 9.6, model greedy 19.9, beam 23.1, human 21.0.',
+          fr: 'Scores BLEU : légende constante 2,4, photo la plus proche 9,6, modèle glouton 19,9, beam 23,1, humain 21,0.',
+        },
+        caption: { en: 'BLEU on the 1,000 test photos, against baselines and human captions.', fr: 'BLEU sur les 1 000 photos de test, face aux baselines et aux légendes humaines.' },
+      },
+      {
+        src: 'ml-from-scratch/bpe_compression',
+        width: 960,
+        height: 570,
+        alt: {
+          en: 'Bytes per token against vocabulary size: English training text up to 4.2, unseen English 3.5, French 2.1.',
+          fr: 'Octets par token selon la taille du vocabulaire : texte anglais d’entraînement jusqu’à 4,2, anglais jamais vu 3,5, français 2,1.',
+        },
+        caption: { en: 'BPE: compression against vocabulary size.', fr: 'BPE : compression selon la taille du vocabulaire.' },
+      },
+    ],
   },
 ]
 

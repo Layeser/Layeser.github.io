@@ -118,10 +118,20 @@ export interface Section {
   body: Bi<Rich[]>
 }
 
+/** Picture at the top of a card: one of the project's figures, or a replay of a real agent run. */
+export type Cover =
+  | { kind: 'figure'; src: string; width: number; height: number; fit: 'contain' | 'cover' }
+  | { kind: 'trace' }
+
 export interface Project {
   slug: string
   repo: string
   featured: boolean
+  /** a full-width card at the end of the list */
+  wide?: boolean
+  /** short field label shown on the card, e.g. "LLM · Agents" */
+  domain: Bi
+  cover?: Cover
   title: Bi
   line: Bi
   /** the single number on the card */
