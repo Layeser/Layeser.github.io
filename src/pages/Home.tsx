@@ -53,6 +53,10 @@ function Hero({ lang }: { lang: Lang }) {
               <Linkedin size={16} aria-hidden="true" />
               <span className="hidden sm:inline">LinkedIn</span>
             </a>
+            <a href={site.huggingface} className="btn-ghost" aria-label="Hugging Face">
+              <span aria-hidden="true">🤗</span>
+              <span className="hidden sm:inline">Hugging Face</span>
+            </a>
           </div>
         </div>
         <div className="mx-auto w-56 sm:w-64 lg:w-72">
@@ -420,6 +424,9 @@ function Contact({ lang }: { lang: Lang }) {
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <ExternalLink href={site.linkedin} lang={lang}>
               LinkedIn
+            </ExternalLink>
+            <ExternalLink href={site.huggingface} lang={lang}>
+              Hugging Face
             </ExternalLink>
             <ExternalLink href={site.github} lang={lang}>
               GitHub

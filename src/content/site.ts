@@ -8,6 +8,7 @@ export const site = {
   email: { user: 'sekou.kaba.pro', domain: 'gmail.com' },
   linkedin: 'https://www.linkedin.com/in/sekou-kaba-ai',
   github: 'https://github.com/Layeser',
+  huggingface: 'https://huggingface.co/layeser',
   portfolioRepo: 'https://github.com/Layeser/ai-portfolio',
   kaggle: 'https://www.kaggle.com/competitions/text-to-motion-retrieval/leaderboard',
 } as const

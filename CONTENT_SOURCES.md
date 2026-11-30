@@ -12,6 +12,7 @@ The English and French texts state the same facts; each row covers both.
 | Open to a permanent role, available now | CV header l.1 ("Recherche CDI — disponible immédiatement") |
 | Lille / Paris | CV header l.4 (Lille) and l.10 (mobility Hauts-de-France and Île-de-France); only "Lille, France" is published as a location |
 | Email, LinkedIn, GitHub | CV header l.6–9 |
+| Hugging Face (huggingface.co/layeser) | Account created by Sekou on 2026-11-26; models, dataset and Space published on 2026-11-30 |
 | 1st / 13 teams, Kaggle text-to-motion retrieval | CV projects l.3; README text-to-motion-retrieval l.7–10 |
 | CVPR 2027, first-author paper under review | CV experience l.20 |
 | 2 M transactions, fraud detection for a microfinance institution | CV experience l.3, l.6 |
