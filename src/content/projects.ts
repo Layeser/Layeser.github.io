@@ -256,7 +256,7 @@ export const projects: Project[] = [
       { value: 15, digits: 0, suffix: ' / 15', label: { en: 'scenarios passed (tools, facts, database state)', fr: 'scénarios réussis (outils, faits, état de la base)' } },
       { value: 10, digits: 0, label: { en: 'company tools, typed and validated', fr: "outils d'entreprise, typés et validés" } },
       { value: 3, digits: 0, label: { en: 'actions that wait for human approval', fr: "actions qui attendent l'accord d'un humain" } },
-      { value: 24, digits: 0, label: { en: 'tests, scripted LLM: no key, no network', fr: 'tests, LLM simulé : sans clé ni réseau' } },
+      { value: 26, digits: 0, label: { en: 'tests, scripted LLM: no key, no network', fr: 'tests, LLM simulé : sans clé ni réseau' } },
     ],
     stack: ['Python', 'Groq (Qwen)', 'SQLite', 'BM25', 'FastAPI', 'Gradio', 'Docker', 'pytest'],
     sections: [
