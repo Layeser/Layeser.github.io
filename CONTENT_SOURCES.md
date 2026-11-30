@@ -109,6 +109,9 @@ The English and French texts state the same facts; each row covers both.
 |---|---|
 | BPE tokenizer (ml-from-scratch page) | Merges exported by `scripts/demos/export_bpe.py` with the portfolio's own `BPETokenizer` (read-only import; vocabulary 4,096; English: Pride and Prejudice, French: Monte-Cristo first 80 %). `src/demos/bpe.ts` is a TypeScript port of `encode`/`decode`; `node qa/bpe_test.mjs` checks it gives the Python ids exactly on 254 texts (`qa/bpe_golden.json`). |
 
+| Image captioning (ml-from-scratch page) | `scripts/demos/export_captioning.py` loads the portfolio's trained captioner (read-only), writes the decoding step out with the model's own weights (checked equal to `decode()`, max diff 5e-6), exports encoder and decoder to ONNX with float16 weights. Check on 200 Flickr8k test photos: 196 captions identical to PyTorch, BLEU-4 21.4 both (`qa/captioning_check.json`). Browser preprocessing reproduces PIL's bilinear resize bit for bit; `qa/caption_browser_test.mjs` checks that Chromium writes the Python captions for the 4 samples. |
+| Sample photos | Wikimedia Commons, CC0 (Unsplash): "Surfer under a wave" (Jeremy Bishop), "Man rock climbing" (Mars Williams), "Football players on field" (Nathan Shively), "Children enjoying the beach" (Daria Nepriakhina); re-encoded at 640 px without metadata. |
+
 ## Figures (`public/figures/`)
 Each figure is a file from `ai-portfolio/<project>/reports/figures/` (ml-from-scratch: `figures/`), converted to WebP/PNG without editing (the captioning examples are only trimmed of their white margin).
 Alt texts describe what the README says the figure shows.

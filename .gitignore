@@ -8,3 +8,5 @@ qa/report.*
 .env
 C:*
 *lighthouse.*
+qa/_onnx_tmp/
+__pycache__/

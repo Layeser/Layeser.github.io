@@ -929,7 +929,7 @@ export const projects: Project[] = [
     repo: 'ml-from-scratch',
     featured: false,
     wide: true,
-    demo: 'bpe',
+    demos: ['captioning', 'bpe'],
     domain: { en: 'Foundations · from the maths', fr: 'Fondamentaux · à partir des maths' },
     cover: { kind: 'figure', src: 'ml-from-scratch/captioning_examples', width: 1400, height: 937, fit: 'cover' },
     title: { en: 'ML from scratch', fr: 'ML from scratch' },

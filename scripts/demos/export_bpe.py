@@ -14,8 +14,8 @@ from pathlib import Path
 PORTFOLIO = Path.home() / "masterds/ai-portfolio/ml-from-scratch"
 sys.path[:0] = [str(PORTFOLIO / "src"), str(PORTFOLIO / "scripts")]
 
-from make_bpe_figures import book  # noqa: E402  (the portfolio's own corpus loader)
-from mlscratch.nlp.bpe import BPETokenizer  # noqa: E402
+from make_bpe_figures import book
+from mlscratch.nlp.bpe import BPETokenizer
 
 OUT = Path(__file__).resolve().parents[2] / "public" / "demos" / "bpe"
 GOLDEN = Path(__file__).resolve().parents[2] / "qa" / "bpe_golden.json"

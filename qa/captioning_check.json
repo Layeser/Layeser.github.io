@@ -1,0 +1,48 @@
+{
+ "photos": 200,
+ "identical_captions": 196,
+ "bleu4_pytorch": 21.4,
+ "bleu4_onnx": 21.4,
+ "examples": [
+  {
+   "image": "3385593926_d3e9c21170.jpg",
+   "pytorch": "two dogs are running through the snow",
+   "onnx": "two dogs are running through the snow"
+  },
+  {
+   "image": "2677656448_6b7e7702af.jpg",
+   "pytorch": "two dogs are playing in a pool",
+   "onnx": "two dogs are playing in a pool"
+  },
+  {
+   "image": "311146855_0b65fdb169.jpg",
+   "pytorch": "a group of people in a parade",
+   "onnx": "a group of people in a parade"
+  },
+  {
+   "image": "1258913059_07c613f7ff.jpg",
+   "pytorch": "a man sits on a bench in front of an umbrella",
+   "onnx": "a man sits on a bench in front of an umbrella"
+  },
+  {
+   "image": "241347760_d44c8d3a01.jpg",
+   "pytorch": "a football player in a red jersey is running",
+   "onnx": "a football player in a red jersey is running"
+  },
+  {
+   "image": "2654514044_a70a6e2c21.jpg",
+   "pytorch": "a dog running through the grass",
+   "onnx": "a dog running through the grass"
+  },
+  {
+   "image": "2339106348_2df90aa6a9.jpg",
+   "pytorch": "a woman in a green hat is wearing a crowd",
+   "onnx": "a woman in a green hat is wearing a crowd"
+  },
+  {
+   "image": "256085101_2c2617c5d0.jpg",
+   "pytorch": "two dogs are playing with a toy",
+   "onnx": "two dogs are playing with a toy"
+  }
+ ]
+}
