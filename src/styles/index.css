@@ -102,6 +102,48 @@
   mask-image: radial-gradient(ellipse at 70% 0%, black 0%, transparent 65%);
 }
 
+/* Entrance: content rises once into place. The reduced-motion rule below turns it off. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* A light sweep across the proof cards, once after they appear. */
+@keyframes sweep {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(220%) skewX(-20deg); }
+}
+.sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(var(--accent) / 0.12), transparent);
+  animation: sweep 1.6s ease-out 0.9s both;
+  pointer-events: none;
+}
+
+/* A slowly turning gradient border (the proof strip). */
+@property --angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes turn { to { --angle: 360deg; } }
+.ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgb(var(--surface)), rgb(var(--surface))) padding-box,
+    conic-gradient(from var(--angle), rgb(var(--line)) 0 60%, rgb(var(--accent) / 0.8), rgb(var(--violet) / 0.8), rgb(var(--line)) 95%) border-box;
+  animation: turn 8s linear infinite;
+}
+
+/* Horizontal rails: scroll without a visible bar, faded at the edges. */
+.rail { scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.fade-x { mask-image: linear-gradient(to right, black calc(100% - 4rem), transparent); }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

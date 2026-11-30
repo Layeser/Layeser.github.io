@@ -131,8 +131,6 @@ export interface Project {
   slug: string
   repo: string
   featured: boolean
-  /** a full-width card at the end of the list */
-  wide?: boolean
   /** short field label shown on the card, e.g. "LLM · Agents" */
   domain: Bi
   cover?: Cover
