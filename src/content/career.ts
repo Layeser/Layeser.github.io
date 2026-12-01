@@ -206,7 +206,8 @@ export const skills: SkillGroup[] = [
     title: { en: 'Generative AI & LLM Engineering', fr: 'IA générative & LLM' },
     items: [
       'LLMs (OpenAI, Mistral, open source)', { en: 'hybrid RAG (BM25, reranker)', fr: 'RAG hybride (BM25, reranker)' }, 'embeddings', 'fine-tuning (LoRA, PEFT)',
-      'prompt engineering', 'LangChain', 'LangGraph', { en: 'AI agents', fr: 'agents IA' }, 'tool calling', 'MCP', 'FAISS', 'Chroma', 'pgvector',
+      'prompt engineering', 'LangChain', 'LangGraph', { en: 'AI agents', fr: 'agents IA' }, { en: 'multi-agent systems', fr: 'systèmes multi-agents' },
+      'tool calling', 'MCP', 'vLLM', { en: 'quantization (AWQ)', fr: 'quantization (AWQ)' }, 'Elasticsearch', 'Qdrant', 'Pinecone', 'FAISS', 'Chroma', 'pgvector',
       'guardrails', 'RAGAS', 'LangSmith', 'LLM-as-a-judge',
     ],
   },
@@ -224,7 +225,7 @@ export const skills: SkillGroup[] = [
       'MLflow', 'DVC', 'Docker', 'Kubernetes', 'CI/CD (GitHub Actions)', 'pytest', 'Locust', 'Optuna', 'Evidently', 'Prometheus',
       'Grafana', 'AWS (S3, EC2, SageMaker)', 'Azure',
     ],
-    notions: ['GCP'],
+    inTraining: ['Terraform', 'GCP'],
   },
   {
     title: { en: 'Backend & Software Engineering', fr: 'Backend & génie logiciel' },

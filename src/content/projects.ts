@@ -361,6 +361,207 @@ export const projects: Project[] = [
     figures: [],
   },
   {
+    slug: 'agentic-search',
+    repo: 'agentic-search',
+    featured: false,
+    domain: { en: 'LLM · Search · Serving', fr: 'LLM · Recherche · Serving' },
+    cover: { kind: 'figure', src: 'agentic-search/ui', width: 1240, height: 825, fit: 'cover' },
+    title: { en: 'Agentic search', fr: 'Recherche agentique' },
+    line: {
+      en: 'A LangGraph team searches Elasticsearch, Qdrant and Pinecone, on a quantized model served by vLLM on a laptop GPU.',
+      fr: 'Une équipe LangGraph cherche dans Elasticsearch, Qdrant et Pinecone, avec un modèle quantifié servi par vLLM sur un GPU de portable.',
+    },
+    lead: {
+      en: 'The agent was a few points better and three times slower; on 200 questions, that is within the noise.',
+      fr: "L'agent faisait quelques points de mieux pour trois fois plus de latence ; sur 200 questions, c'est dans le bruit.",
+    },
+    headline: { value: 1.9, digits: 1, suffix: '×', label: { en: 'throughput with 4-bit AWQ, same GPU', fr: 'de débit en AWQ 4 bits, même GPU' } },
+    headlineNote: { en: 'for −13.5 points of accuracy at 1.5B', fr: "pour −13,5 points d'exactitude à 1,5B" },
+    metrics: [
+      { value: 0.679, digits: 3, label: { en: 'answer in the top 5, hybrid BM25 + dense (RRF)', fr: 'réponse dans le top 5, hybride BM25 + dense (RRF)' } },
+      { value: 1133, digits: 0, label: { en: 'tokens / s, 1.5B AWQ, 8 parallel requests', fr: 'tokens / s, 1,5B AWQ, 8 requêtes en parallèle' } },
+      { value: 1.1, digits: 2, suffix: ' GiB', label: { en: 'weights in GPU memory (FP16: 2.98 GiB)', fr: 'de poids en mémoire GPU (FP16 : 2,98 GiB)' } },
+      { value: 0.67, digits: 3, label: { en: 'agent accuracy, held-out questions (fixed: 0.645)', fr: "exactitude de l'agent, questions réservées (fixe : 0,645)" } },
+    ],
+    stack: ['LangGraph', 'LangChain', 'vLLM', 'AWQ', 'Elasticsearch', 'Qdrant', 'Pinecone', 'bge-small', 'Gradio', 'Docker Compose', 'pytest'],
+    sections: [
+      {
+        kind: 'approach',
+        title: { en: 'Four roles, two of them in code', fr: 'Quatre rôles, dont deux en code' },
+        body: {
+          en: [
+            'A **planner** (LLM) chooses keyword, semantic or hybrid search and writes the query; a **searcher** runs it on Elasticsearch (BM25), Qdrant or Pinecone (dense), or fuses both with Reciprocal Rank Fusion; an **answerer** (LLM) replies from the passages and cites them; a **critic**, in code, refuses an answer that is not found or cites a passage that was not retrieved, and sends the planner back once with another strategy.',
+            'Plans and answers are decoded under a JSON schema by vLLM, so even a 1.5B model cannot break the format. When the 3B model looped until the token limit, the graph fell back instead of crashing. The interface shows each step live, with the passages and their scores.',
+          ],
+          fr: [
+            "Un **planificateur** (LLM) choisit une recherche par mots-clés, sémantique ou hybride et écrit la requête ; un **chercheur** l'exécute sur Elasticsearch (BM25), Qdrant ou Pinecone (dense), ou fusionne les deux par Reciprocal Rank Fusion ; un **rédacteur** (LLM) répond à partir des passages et les cite ; un **critique**, en code, refuse une réponse introuvable ou qui cite un passage non retrouvé, et renvoie une fois le planificateur vers une autre stratégie.",
+            "Plans et réponses sont décodés sous schéma JSON par vLLM : même un modèle de 1,5B ne peut pas casser le format. Quand le modèle 3B bouclait jusqu'à la limite de tokens, le graphe se rabattait au lieu de planter. L'interface montre chaque étape en direct, avec les passages et leurs scores.",
+          ],
+        },
+      },
+      {
+        kind: 'results',
+        title: { en: 'Retrieval, and what 4-bit costs', fr: 'La recherche, et ce que coûte le 4 bits' },
+        figures: ['agentic-search/retrieval', 'agentic-search/models'],
+        body: {
+          en: [
+            'On 508 Wikipedia questions, hybrid search found the answer in the top 5 for **0.679**, against 0.648 for BM25 and 0.636 for dense search. Qdrant and Pinecone returned the same passages (99.9 % overlap): with the same vectors, the choice between them is about operations, not quality.',
+            'Same 8 GB GPU, three models: at 1.5B, **AWQ 4-bit gave 1.9× the throughput with 2.7× less memory, for 13.5 points of accuracy** (0.680 → 0.545). A 3B model in 4-bit took less memory than the 1.5B in FP16 and served more tokens per second, at an accuracy the 200 questions cannot separate from it.',
+          ],
+          fr: [
+            "Sur 508 questions Wikipédia, la recherche hybride a trouvé la réponse dans le top 5 pour **0,679**, contre 0,648 pour BM25 et 0,636 pour la recherche dense. Qdrant et Pinecone ont renvoyé les mêmes passages (99,9 % de recouvrement) : avec les mêmes vecteurs, le choix entre les deux tient à l'exploitation, pas à la qualité.",
+            "Même GPU de 8 Go, trois modèles : à 1,5B, **l'AWQ 4 bits a donné 1,9× le débit avec 2,7× moins de mémoire, pour 13,5 points d'exactitude** (0,680 → 0,545). Un modèle 3B en 4 bits a pris moins de mémoire que le 1,5B en FP16 et servi plus de tokens par seconde, avec une exactitude que 200 questions ne permettent pas de distinguer.",
+          ],
+        },
+      },
+      {
+        kind: 'decisions',
+        title: { en: 'Is the agent worth it?', fr: "L'agent en vaut-il la peine ?" },
+        body: {
+          en: [
+            '**Rewriting the query lost passages**: the planner rewrote every question, and the rewrite alone found the answer less often than the question itself (0.607 against 0.650). Searching with both and fusing them gained 3.5 points; on 200 questions kept aside, the gain shrank to 1 point. It is kept because it never hurt, not because it was proven.',
+            '**Against a fixed hybrid pipeline, the agent gained 2.5 points on the held-out questions, inside the 95 % interval, for three times the latency.** On single-hop questions over one corpus, a well-chosen fixed pipeline is almost as good; the agent pays off when the right strategy depends on the question.',
+          ],
+          fr: [
+            "**Réécrire la requête faisait perdre des passages** : le planificateur réécrivait chaque question, et la réécriture seule trouvait la réponse moins souvent que la question elle-même (0,607 contre 0,650). Chercher avec les deux et fusionner a fait gagner 3,5 points ; sur 200 questions mises de côté, le gain est retombé à 1 point. Le changement est gardé parce qu'il n'a jamais nui, pas parce qu'il est prouvé.",
+            "**Face à un pipeline hybride fixe, l'agent gagne 2,5 points sur les questions réservées, dans l'intervalle à 95 %, pour trois fois plus de latence.** Sur des questions à un saut et un seul corpus, un pipeline fixe bien choisi fait presque aussi bien ; l'agent rapporte quand la bonne stratégie dépend de la question.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'The critic checks that citations were retrieved, not that they support the answer ("roo bars" was accepted with a valid citation). Pinecone runs on its official local emulator, so its latency says nothing about the cloud service. Scoring is strict, so absolute numbers are pessimistic; comparisons hold because the same rules apply to every system.',
+          ],
+          fr: [
+            "Le critique vérifie que les citations ont été retrouvées, pas qu'elles soutiennent la réponse (« roo bars » a été accepté avec une citation valide). Pinecone tourne sur son émulateur local officiel : sa latence ne dit rien du service cloud. La notation est stricte, donc les chiffres absolus sont pessimistes ; les comparaisons tiennent parce que les mêmes règles s'appliquent à tous les systèmes.",
+          ],
+        },
+      },
+    ],
+    figures: [
+      {
+        src: 'agentic-search/ui',
+        width: 1240,
+        height: 825,
+        alt: {
+          en: 'The interface: a question about Lincoln, the answer John Wilkes Booth with its sources, and the live trace of the planner, the searcher with five passages, the answerer and the critic.',
+          fr: "L'interface : une question sur Lincoln, la réponse John Wilkes Booth avec ses sources, et la trace en direct du planificateur, du chercheur avec cinq passages, du rédacteur et du critique.",
+        },
+        caption: { en: 'Each step of the team, live.', fr: "Chaque étape de l'équipe, en direct." },
+      },
+      {
+        src: 'agentic-search/retrieval',
+        width: 1050,
+        height: 540,
+        alt: {
+          en: 'Hit rate at 1 and at 5 for Elasticsearch BM25, Qdrant, Pinecone Local and hybrid fusion: hybrid is highest (0.549 and 0.679); Qdrant and Pinecone are identical.',
+          fr: 'Taux de réussite à 1 et à 5 pour Elasticsearch BM25, Qdrant, Pinecone Local et la fusion hybride : l’hybride est le plus haut (0,549 et 0,679) ; Qdrant et Pinecone sont identiques.',
+        },
+        caption: { en: 'Retrieval on 508 questions.', fr: 'Recherche sur 508 questions.' },
+      },
+      {
+        src: 'agentic-search/models',
+        width: 1260,
+        height: 540,
+        alt: {
+          en: 'Accuracy and throughput of Qwen2.5-1.5B FP16 (0.680, 602 tokens/s), 1.5B AWQ (0.545, 1,133 tokens/s) and 3B AWQ (0.625, 700 tokens/s).',
+          fr: 'Exactitude et débit de Qwen2.5-1.5B FP16 (0,680, 602 tokens/s), 1.5B AWQ (0,545, 1 133 tokens/s) et 3B AWQ (0,625, 700 tokens/s).',
+        },
+        caption: { en: 'Same GPU, same pipeline: three models.', fr: 'Même GPU, même pipeline : trois modèles.' },
+      },
+    ],
+  },
+  {
+    slug: 'multi-agent-reporting',
+    repo: 'multi-agent-reporting',
+    featured: false,
+    domain: { en: 'LLM · Multi-agent', fr: 'LLM · Multi-agents' },
+    cover: { kind: 'figure', src: 'multi-agent-reporting/ui', width: 1260, height: 790, fit: 'cover' },
+    title: { en: 'Multi-agent reporting', fr: 'Rapport multi-agents' },
+    line: {
+      en: 'A LangGraph team turns a sales file into a business report; code refuses any report that quotes a number no tool produced.',
+      fr: "Une équipe LangGraph transforme un fichier de ventes en rapport ; le code refuse tout rapport qui cite un chiffre qu'aucun outil n'a produit.",
+    },
+    lead: { en: 'The supervisor decides; the code guards.', fr: 'Le superviseur décide ; le code garde la main.' },
+    headline: { value: 9, digits: 0, suffix: ' / 9', label: { en: 'reports verified, every number traced', fr: 'rapports vérifiés, chaque chiffre tracé' } },
+    headlineNote: { en: 'checked in code · Qwen 3.8 27B', fr: 'vérifié par le code · Qwen 3.8 27B' },
+    metrics: [
+      { value: 9, digits: 0, suffix: ' / 9', label: { en: 'final reports verified', fr: 'rapports finaux vérifiés' } },
+      { value: 8, digits: 0, suffix: ' / 9', label: { en: 'first drafts already verified', fr: 'premiers jets déjà vérifiés' } },
+      { value: 9, digits: 0, suffix: ' / 9', label: { en: 'growth and declining products named', fr: 'produits en hausse et en baisse nommés' } },
+      { value: 0, digits: 0, label: { en: 'supervisor decisions overridden by the guards', fr: 'décisions du superviseur corrigées par les garde-fous' } },
+    ],
+    stack: ['LangGraph', 'LangChain', 'Groq (Qwen)', 'Pydantic', 'pandas', 'Gradio', 'Docker', 'pytest'],
+    sections: [
+      {
+        kind: 'approach',
+        title: { en: 'A supervisor, three agents, one verifier', fr: 'Un superviseur, trois agents, un vérificateur' },
+        body: {
+          en: [
+            'A **supervisor** (LLM, structured output) picks the next agent. A **statistics agent** computes every indicator by calling three tools; an **analyst** interprets them; a **writer** drafts a four-part report. A **verifier**, written in code, refuses any report that quotes a number the tools never produced and sends it back to the writer with the list of numbers to remove.',
+            'Numbers are parsed in French formats ("438 000 €", "438 k€", "+33,8 %", "1,2 M€") and matched up to natural rounding; years and small counts are exempt. The interface shows each agent working, live, next to the report.',
+          ],
+          fr: [
+            "Un **superviseur** (LLM, sortie structurée) choisit l'agent suivant. Un **agent statistique** calcule chaque indicateur en appelant trois outils ; un **analyste** les interprète ; un **rédacteur** écrit un rapport en quatre parties. Un **vérificateur**, écrit en code, refuse tout rapport qui cite un chiffre que les outils n'ont jamais produit, et le renvoie au rédacteur avec la liste des chiffres à retirer.",
+            "Les nombres sont lus aux formats français (« 438 000 € », « 438 k€ », « +33,8 % », « 1,2 M€ ») et comparés à l'arrondi près ; les années et les petits effectifs sont exemptés. L'interface montre chaque agent au travail, en direct, à côté du rapport.",
+          ],
+        },
+      },
+      {
+        kind: 'results',
+        title: { en: 'Nine companies with a known answer', fr: 'Neuf entreprises dont on connaît la réponse' },
+        figures: ['multi-agent-reporting/ui'],
+        body: {
+          en: [
+            'The original sales file plus 8 synthetic companies, each with a product planted to grow and one to decline, so the right answer is computed, not judged. **9 / 9** final reports verified; **8 / 9** first drafts were already clean (the ninth quoted 109, a number no tool produced: refused, rewritten, verified). The growing product and every declining one were named in **9 / 9** reports.',
+            'About 6,000 tokens and 2 minutes per report, mostly waiting for the free tier\'s rate limit.',
+          ],
+          fr: [
+            "Le fichier de ventes d'origine et 8 entreprises synthétiques, chacune avec un produit qui monte et un qui baisse, posés exprès : la bonne réponse est calculée, pas jugée. **9 / 9** rapports finaux vérifiés ; **8 / 9** premiers jets étaient déjà propres (le neuvième citait 109, un chiffre qu'aucun outil n'avait produit : refusé, réécrit, vérifié). Le produit en croissance et chaque produit en baisse sont nommés dans **9 / 9** rapports.",
+            "Environ 6 000 tokens et 2 minutes par rapport, surtout passées à attendre la limite de débit de l'offre gratuite.",
+          ],
+        },
+      },
+      {
+        kind: 'decisions',
+        title: { en: 'From a prototype to something checkable', fr: "D'un prototype à un système vérifiable" },
+        body: {
+          en: [
+            'The first version was a LangChain prototype: agents wrapped as tools, results passed through global variables, no evaluation. The rewrite keeps the idea and adds an explicit state, guards in code (an agent whose inputs do not exist cannot run, a refused report goes back to the writer at most twice, 10 steps at most), and tests that run the whole graph with a scripted model.',
+          ],
+          fr: [
+            "La première version était un prototype LangChain : des agents emballés en outils, des résultats passés par des variables globales, aucune évaluation. La réécriture garde l'idée et ajoute un état explicite, des garde-fous dans le code (un agent dont les entrées n'existent pas ne peut pas tourner, un rapport refusé retourne au rédacteur deux fois au plus, 10 étapes au maximum) et des tests qui exécutent tout le graphe avec un modèle simulé.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'The verifier checks that a number exists, not that it is attached to the right product: that would need structured claims instead of free text. With four agents in a fixed order, the supervisor\'s choices are predictable, and the recommendations themselves are not evaluated.',
+          ],
+          fr: [
+            "Le vérificateur contrôle qu'un chiffre existe, pas qu'il est attribué au bon produit : il faudrait des affirmations structurées plutôt que du texte libre. Avec quatre agents dans un ordre fixe, les choix du superviseur sont prévisibles, et les recommandations elles-mêmes ne sont pas évaluées.",
+          ],
+        },
+      },
+    ],
+    figures: [
+      {
+        src: 'multi-agent-reporting/ui',
+        width: 1260,
+        height: 790,
+        alt: {
+          en: 'The generated report on the left; on the right, the live trace: supervisor decisions, the statistics agent and its tools, the analyst, the writer and the verifier.',
+          fr: "Le rapport généré à gauche ; à droite, la trace en direct : décisions du superviseur, agent statistique et ses outils, analyste, rédacteur et vérificateur.",
+        },
+        caption: { en: 'The report and the live trace of each agent.', fr: 'Le rapport et la trace en direct de chaque agent.' },
+      },
+    ],
+  },
+  {
     slug: 'text-to-motion',
     repo: 'text-to-motion-retrieval',
     featured: true,

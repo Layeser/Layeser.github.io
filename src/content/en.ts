@@ -24,7 +24,7 @@ export const en: Dictionary = {
   hero: {
     role: 'AI & Machine Learning Engineer',
     line: 'I take AI systems from research to production, and measure them before I trust them.',
-    availability: 'Open to a permanent role · available now · Lille / Paris',
+    availability: 'Available now · permanent, fixed-term or freelance · Lille / Paris',
     proofs: [
       { value: '1^{st} / 13', label: 'teams in a Kaggle text-to-motion retrieval challenge' },
       { value: 'CVPR 2027', label: 'first-author paper, under review' },

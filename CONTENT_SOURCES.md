@@ -9,7 +9,7 @@ The English and French texts state the same facts; each row covers both.
 | Claim | Source |
 |---|---|
 | Sekou Kaba, AI Engineer / Machine Learning Engineer | CV header l.1 |
-| Open to a permanent role, available now | CV header l.1 ("Recherche CDI — disponible immédiatement") |
+| Available now; permanent, fixed-term or freelance | CV v3 header ("Disponible immédiatement"); contract types confirmed by Sekou on 2026-11-30 (CDI, CDD, freelance) |
 | Lille / Paris | CV header l.4 (Lille) and l.10 (mobility Hauts-de-France and Île-de-France); only "Lille, France" is published as a location |
 | Email, LinkedIn, GitHub | CV header l.6–9 |
 | Hugging Face (huggingface.co/layeser) | Account created by Sekou on 2026-11-26; models, dataset and Space published on 2026-11-30 |
@@ -44,6 +44,7 @@ The English and French texts state the same facts; each row covers both.
 | INP-HB, CPGE MPSI / MP, Yamoussoukro, 2019 – Jul 2021 | CV education l.5 |
 | Every skill, and the "Notions" / "In training" levels | CV skills l.4–10 (Spark: used with PySpark and Spark SQL on Databricks, confirmed by Sekou on 2026-11-24) |
 | Languages | CV skills l.13 |
+| Multi-agent systems, vLLM, quantization (AWQ), Elasticsearch, Qdrant, Pinecone; Terraform and GCP "in training" | CV v3 skills (2026-12-01); used in ai-portfolio multi-agent-reporting and agentic-search |
 
 ## About (`en.ts`, `fr.ts`)
 | Claim | Source |
@@ -104,6 +105,12 @@ The English and French texts state the same facts; each row covers both.
 | | 15 / 15 scenarios with Qwen 3.8 27B, checked in code; injection refused; colleague balance denied, manager gets 4 days; overlapping booking not created | README Evaluation; reports/eval_qwen3.8-27b*.json |
 | | Answer review: 52 vs 32 model calls (+62 %), no measured gain; first model 7 / 15, 45 € instead of 35 € | README Evaluation |
 | | Card trace: scenario `book_room` (user 4, Julien Petit, manager): tools `room_availability`, `book_room` (approved), final answer verbatim | data/scenarios.json; reports/eval_qwen3.8-27b_noreview.json |
+| Multi-agent reporting | Supervisor (structured output), statistics agent with 3 tools, analyst, writer, code verifier; French number formats; guards (prerequisites, 2 revisions, 10 steps); first version a LangChain prototype with globals | README multi-agent-reporting (intro, What changed from the first version); src/teamreport/graph.py, verify.py |
+| | 9 / 9 verified, 8 / 9 first drafts (109 refused), 9 / 9 growth and declining products named, 0 overrides, ~6,000 tokens, ~2 min per report; limits | README Results, Limits; reports/eval.json |
+| Agentic search | Planner, searcher, answerer, code critic; Elasticsearch BM25, Qdrant, Pinecone Local, RRF; JSON-schema decoding on vLLM; fallbacks when the 3B model loops | README agentic-search (intro); src/agsearch/graph.py, stores.py |
+| | Retrieval on 508 questions: hybrid 0.549 / 0.679, BM25 0.531 / 0.648, dense 0.492 / 0.636; overlap 0.999 | README Results; reports/retrieval.json |
+| | 1.5B FP16 2.98 GiB, 602 tok/s, 0.680; 1.5B AWQ 1.10 GiB, 1,133 tok/s, 0.545; 3B AWQ 1.95 GiB, 700 tok/s, 0.625 (1.9×, 2.7×, −13.5 points) | README Models; reports/speed_*.json, qa_*_fixed.json |
+| | Rewrite 0.607 vs 0.650 hit@5; +3.5 test / +1 held-out; agent 0.670 vs fixed 0.645 held-out, interval includes zero; 3× latency; "roo bars" accepted | README The agent, Limits; reports/qa_awq-3b_*.json |
 
 ## In-browser demos (`src/demos/`, `public/demos/`)
 | Demo | Source |
