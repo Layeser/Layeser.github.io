@@ -24,7 +24,7 @@ export const fr: Dictionary = {
   hero: {
     role: 'Ingénieur IA & Machine Learning',
     line: "Je mène les systèmes d'IA de la recherche à la production, et je les mesure avant de leur faire confiance.",
-    availability: 'Disponible immédiatement · CDI, CDD ou freelance · Lille / Paris',
+    availability: 'Disponibilité : immédiatement · CDI, CDD ou freelance · Lille / Paris',
     proofs: [
       { value: '1^{re} / 13', label: 'équipes dans un challenge Kaggle de text-to-motion retrieval' },
       { value: 'CVPR 2027', label: "article en premier auteur, en cours d'évaluation" },

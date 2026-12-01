@@ -9,7 +9,7 @@ The English and French texts state the same facts; each row covers both.
 | Claim | Source |
 |---|---|
 | Sekou Kaba, AI Engineer / Machine Learning Engineer | CV header l.1 |
-| Available now; permanent, fixed-term or freelance | CV v3 header ("Disponible immédiatement"); contract types confirmed by Sekou on 2026-11-30 (CDI, CDD, freelance) |
+| Availability: immediate; permanent, fixed-term or freelance | CV v3 header ("Disponibilité : immédiatement", changed by Sekou on 2026-12-01); contract types confirmed by Sekou on 2026-11-30 (CDI, CDD, freelance) |
 | Lille / Paris | CV header l.4 (Lille) and l.10 (mobility Hauts-de-France and Île-de-France); only "Lille, France" is published as a location |
 | Email, LinkedIn, GitHub | CV header l.6–9 |
 | Hugging Face (huggingface.co/layeser) | Account created by Sekou on 2026-11-26; models, dataset and Space published on 2026-11-30 |
