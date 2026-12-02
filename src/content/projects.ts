@@ -361,6 +361,231 @@ export const projects: Project[] = [
     figures: [],
   },
   {
+    slug: 'voice-agent',
+    repo: 'voice-agent',
+    featured: false,
+    domain: { en: 'Speech · Agents · Interface', fr: 'Voix · Agents · Interface' },
+    cover: { kind: 'figure', src: 'voice-agent/ui', width: 1440, height: 900, fit: 'cover' },
+    title: { en: 'Voice agent', fr: 'Agent vocal' },
+    line: {
+      en: 'Press the microphone and speak French or English: Whisper transcribes, a LangGraph agent does the task, the answer is spoken.',
+      fr: "Appuyez sur le micro et parlez en français ou en anglais : Whisper transcrit, un agent LangGraph fait la tâche, la réponse est dite à voix haute.",
+    },
+    lead: {
+      en: 'Spoken commands lose almost nothing against typed ones; what remains to fix is the agent, not the ear.',
+      fr: "Les commandes parlées ne perdent presque rien face aux commandes écrites ; ce qui reste à corriger, c'est l'agent, pas l'oreille.",
+    },
+    headline: { value: 90, digits: 0, suffix: ' %', label: { en: 'of 40 spoken commands done right', fr: 'des 40 commandes parlées bien exécutées' } },
+    headlineNote: { en: 'checked on the workspace state; 92.5 % from exact text', fr: "vérifié sur l'état de l'espace de travail ; 92,5 % depuis le texte exact" },
+    metrics: [
+      { value: 1.4, digits: 1, suffix: ' s', label: { en: 'median, end of speech to spoken answer', fr: 'médiane, de la fin de la parole à la réponse parlée' } },
+      { value: 8, digits: 0, suffix: ' %', label: { en: 'word error rate on the commands', fr: "taux d'erreur par mot sur les commandes" } },
+      { value: 100, digits: 0, suffix: ' %', label: { en: 'language identified (French / English)', fr: 'langue identifiée (français / anglais)' } },
+      { value: 0, digits: 0, label: { en: 'deletions or e-mails without confirmation', fr: 'suppressions ou e-mails sans confirmation' } },
+    ],
+    stack: ['faster-whisper', 'Whisper large-v3-turbo', 'LangGraph', 'Groq', 'Piper TTS', 'FastAPI', 'SSE', 'SQLite', 'JavaScript', 'pytest', 'Playwright'],
+    sections: [
+      {
+        kind: 'approach',
+        title: { en: 'From the microphone to the action', fr: "Du micro à l'action" },
+        body: {
+          en: [
+            'The browser records; the server runs **Whisper large-v3-turbo in int8** on the GPU, restricted to French and English. A **LangGraph** agent with 12 tools acts on a workspace (tasks, calendar, reminders, notes, e-mail drafts), and **Piper** speaks the answer in the language used. Every step is streamed to the page as it happens: transcript, LLM decisions, tool calls and results, and where the time went.',
+            '**Deleting a task or sending an e-mail stops the graph** (LangGraph `interrupt`) until the user confirms, in a node placed before the tools so that nothing runs twice on resume. The rule is in the graph, not in the prompt.',
+          ],
+          fr: [
+            "Le navigateur enregistre ; le serveur fait tourner **Whisper large-v3-turbo en int8** sur le GPU, limité au français et à l'anglais. Un agent **LangGraph** avec 12 outils agit sur un espace de travail (tâches, agenda, rappels, notes, brouillons d'e-mails), et **Piper** dit la réponse dans la langue utilisée. Chaque étape est diffusée en direct sur la page : transcription, décisions du LLM, appels d'outils et résultats, et le temps passé à chaque étape.",
+            "**Supprimer une tâche ou envoyer un e-mail arrête le graphe** (`interrupt` de LangGraph) jusqu'à la confirmation de l'utilisateur, dans un nœud placé avant les outils pour que rien ne s'exécute deux fois à la reprise. La règle est dans le graphe, pas dans le prompt.",
+          ],
+        },
+      },
+      {
+        kind: 'results',
+        title: { en: 'Checked on the state, not on the words', fr: "Vérifié sur l'état, pas sur les mots" },
+        figures: ['voice-agent/success', 'voice-agent/latency'],
+        body: {
+          en: [
+            '40 commands, 20 per language, each run on a freshly seeded workspace on a fixed date: success means the right row exists with the right date, the task is gone, the e-mail is sent or still a draft, and the agent asked for confirmation exactly when it had to. **Spoken through four synthetic voices: 90 %, against 92.5 % from the exact text**; with background talkers at 10 dB, still 90 %.',
+            'A turn takes **1.4 s** (median): 0.72 s to transcribe with language detection (0.34 s when the language is fixed), 0.5 s for the agent\'s two LLM calls, 0.12 s to synthesise the answer.',
+          ],
+          fr: [
+            "40 commandes, 20 par langue, chacune sur un espace de travail réinitialisé à une date fixe : réussir, c'est la bonne ligne avec la bonne date, la tâche supprimée, l'e-mail envoyé ou resté brouillon, et une demande de confirmation exactement quand il le fallait. **Dites par quatre voix de synthèse : 90 %, contre 92,5 % depuis le texte exact** ; avec des voix de fond à 10 dB, toujours 90 %.",
+            "Un tour prend **1,4 s** (médiane) : 0,72 s pour transcrire avec détection de la langue (0,34 s quand la langue est fixée), 0,5 s pour les deux appels au LLM de l'agent, 0,12 s pour synthétiser la réponse.",
+          ],
+        },
+      },
+      {
+        kind: 'decisions',
+        title: { en: 'What the failures say', fr: 'Ce que disent les échecs' },
+        body: {
+          en: [
+            'Speech recognition caused one real error in 80 runs ("un mail à Paul" heard "un *mélapol*"), and the agent asked who to write to instead of inventing a recipient. The agent\'s own weak spot is **notes that mention a date**, which it turns into tasks or reminders; a French task searched for in English is not found, because the search is lexical.',
+            'Comparing two LLMs on the same commands, **qwen3.8-27b said it had set dates it never stored**: in 5 of its 7 failures the answer announced a due date the tool call left empty. Only checking the stored state catches that.',
+          ],
+          fr: [
+            "La reconnaissance vocale a causé une seule vraie erreur en 80 passages (« un mail à Paul » entendu « un *mélapol* »), et l'agent a demandé à qui écrire au lieu d'inventer un destinataire. Le point faible de l'agent lui-même, ce sont **les notes qui mentionnent une date**, qu'il transforme en tâches ou en rappels ; une tâche en français cherchée en anglais n'est pas trouvée, la recherche étant lexicale.",
+            "En comparant deux LLM sur les mêmes commandes, **qwen3.8-27b annonçait des dates qu'il n'enregistrait pas** : dans 5 de ses 7 échecs, la réponse donnait une échéance que l'appel d'outil laissait vide. Seule la vérification de l'état enregistré le détecte.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'The spoken commands come from synthetic voices: clear, no accent, no hesitation, so real users will raise the error rate (the interface is there to try with a real voice). 40 commands give a coarse estimate. One user, a demo workspace: e-mails are marked sent, nothing leaves the machine.',
+          ],
+          fr: [
+            "Les commandes parlées viennent de voix de synthèse : claires, sans accent ni hésitation, donc de vrais utilisateurs feront monter le taux d'erreur (l'interface permet d'essayer avec une vraie voix). 40 commandes donnent une estimation grossière. Un seul utilisateur, un espace de démonstration : les e-mails sont marqués envoyés, rien ne quitte la machine.",
+          ],
+        },
+      },
+    ],
+    figures: [
+      {
+        src: 'voice-agent/ui',
+        width: 1440,
+        height: 900,
+        alt: {
+          en: 'The interface: a spoken French request adds a meeting with Paul, an English question lists tomorrow, a deletion waits for confirmation; on the right, the live trace of each turn with its timings.',
+          fr: "L'interface : une demande parlée en français ajoute une réunion avec Paul, une question en anglais liste le lendemain, une suppression attend la confirmation ; à droite, la trace en direct de chaque tour avec ses temps.",
+        },
+        caption: { en: 'Speak, watch each step, confirm what cannot be undone.', fr: "Parler, voir chaque étape, confirmer ce qui ne se défait pas." },
+      },
+      {
+        src: 'voice-agent/success',
+        width: 1200,
+        height: 540,
+        alt: {
+          en: 'Task success by setting, French and English: text with qwen3.8-27b 85 % and 80 %, text with gpt-oss-20b 95 % and 90 %, voice 88 % and 92 %, voice with babble 90 % and 90 %.',
+          fr: 'Réussite par configuration, français et anglais : texte avec qwen3.8-27b 85 % et 80 %, texte avec gpt-oss-20b 95 % et 90 %, voix 88 % et 92 %, voix avec bruit de fond 90 % et 90 %.',
+        },
+        caption: { en: '40 commands, checked on the workspace state.', fr: "40 commandes, vérifiées sur l'état de l'espace de travail." },
+      },
+      {
+        src: 'voice-agent/latency',
+        width: 1200,
+        height: 570,
+        alt: {
+          en: 'Stacked bars for 12 spoken commands: about 0.7 s of speech recognition, 0.3 to 1.5 s of agent, about 0.1 s of speech synthesis; median 1.4 s.',
+          fr: 'Barres empilées pour 12 commandes parlées : environ 0,7 s de reconnaissance vocale, 0,3 à 1,5 s d’agent, environ 0,1 s de synthèse vocale ; médiane 1,4 s.',
+        },
+        caption: { en: 'Where a turn\'s time goes.', fr: "Où passe le temps d'un tour." },
+      },
+    ],
+  },
+  {
+    slug: 'speech-to-text',
+    repo: 'speech-to-text',
+    featured: false,
+    domain: { en: 'Speech · Benchmark · Serving', fr: 'Voix · Benchmark · Serving' },
+    cover: { kind: 'figure', src: 'speech-to-text/wer_models', width: 1200, height: 540, fit: 'contain' },
+    title: { en: 'Speech-to-text, French and English', fr: 'Speech-to-text, français et anglais' },
+    line: {
+      en: 'Which Whisper, on which runtime and precision, measured on French and English, with noise, language identification and product names.',
+      fr: 'Quel Whisper, sur quel moteur et en quelle précision, mesuré en français et en anglais, avec le bruit, la détection de la langue et les noms de produits.',
+    },
+    lead: {
+      en: 'int8 cost nothing measurable and saved 45 % of GPU memory; a list of product names lifted their recognition from 52 % to 88 % in French.',
+      fr: "L'int8 n'a rien coûté de mesurable et a économisé 45 % de mémoire GPU ; une liste de noms de produits a fait passer leur reconnaissance de 52 % à 88 % en français.",
+    },
+    headline: { value: 6.2, digits: 1, suffix: ' %', label: { en: 'word error rate in French, Whisper turbo int8', fr: 'de taux d’erreur par mot en français, Whisper turbo int8' } },
+    headlineNote: { en: '4.9 % in English; 22× faster than real time in 1.3 GB', fr: '4,9 % en anglais ; 22× plus rapide que le temps réel en 1,3 Go' },
+    metrics: [
+      { value: 2.2, digits: 1, suffix: '×', label: { en: 'faster-whisper vs transformers, same model', fr: 'faster-whisper face à transformers, même modèle' } },
+      { value: 88, digits: 0, suffix: ' %', label: { en: 'product names recognised with hotwords (52 % without)', fr: 'noms de produits reconnus avec hotwords (52 % sans)' } },
+      { value: 100, digits: 0, suffix: ' %', label: { en: 'language identified on a whole sentence', fr: 'langue identifiée sur une phrase entière' } },
+      { value: 0.72, digits: 2, label: { en: 'real-time factor on CPU (GPU: 0.045)', fr: 'facteur temps réel sur CPU (GPU : 0,045)' } },
+    ],
+    stack: ['Whisper', 'faster-whisper', 'CTranslate2', 'Transformers', 'Groq API', 'FLEURS', 'jiwer', 'Piper TTS', 'FastAPI', 'pytest'],
+    sections: [
+      {
+        kind: 'approach',
+        title: { en: 'One protocol for every option', fr: 'Un protocole pour chaque option' },
+        body: {
+          en: [
+            '600 sentences from **FLEURS** (300 French, 300 English, about 100 minutes), the same normalization for reference and transcript, the same decoding everywhere, and a **paired bootstrap interval** on every difference. Five model sizes, three runtimes (faster-whisper, transformers, Groq\'s hosted API), fp16 and int8, GPU and CPU.',
+            'Then what breaks it in practice: **other people talking** (babble at 20 to 0 dB), **how much audio** language identification needs, and **product names** ("Qdrant", "LangGraph") spoken in sentences, with and without hotwords. The chosen configuration is served by a FastAPI transcription API and used by the voice agent.',
+          ],
+          fr: [
+            "600 phrases de **FLEURS** (300 en français, 300 en anglais, environ 100 minutes), la même normalisation pour la référence et la transcription, le même décodage partout, et un **intervalle bootstrap apparié** sur chaque écart. Cinq tailles de modèle, trois moteurs (faster-whisper, transformers, l'API hébergée de Groq), fp16 et int8, GPU et CPU.",
+            "Puis ce qui le met en difficulté en pratique : **d'autres personnes qui parlent** (bruit de conversation de 20 à 0 dB), **la durée d'audio** nécessaire pour identifier la langue, et **les noms de produits** (« Qdrant », « LangGraph ») dits dans des phrases, avec et sans hotwords. La configuration retenue est servie par une API de transcription FastAPI et utilisée par l'agent vocal.",
+          ],
+        },
+      },
+      {
+        kind: 'results',
+        title: { en: 'Size matters more in French', fr: 'La taille compte davantage en français' },
+        figures: ['speech-to-text/wer_models', 'speech-to-text/noise'],
+        body: {
+          en: [
+            'From small to turbo, French WER drops by **7.4 points** and English by 1.9: a French product should not be judged on an English benchmark. **turbo in int8 matches fp16** (intervals across zero) for 45 % less GPU memory, and matches the hosted API. For the same model, **faster-whisper is 2.2× faster** than the reference implementation; on CPU, small runs at 0.72× real time, too slow for interaction.',
+            'turbo holds up to 10 dB of babble (11 % WER in French). At 0 dB the WER exceeds 100 %: insertions alone are 67 % of the reference words, **the model transcribes the other speakers**. That is a microphone or separation problem, not a model-size one.',
+          ],
+          fr: [
+            "De small à turbo, le WER français baisse de **7,4 points** et l'anglais de 1,9 : un produit en français ne se juge pas sur un benchmark anglais. **turbo en int8 égale le fp16** (intervalles qui contiennent zéro) avec 45 % de mémoire GPU en moins, et égale l'API hébergée. Pour un même modèle, **faster-whisper est 2,2× plus rapide** que l'implémentation de référence ; sur CPU, small tourne à 0,72× le temps réel, trop lent pour une interaction.",
+            "turbo tient jusqu'à 10 dB de bruit de conversation (11 % de WER en français). À 0 dB, le WER dépasse 100 % : les insertions seules font 67 % des mots de référence, **le modèle transcrit les autres locuteurs**. C'est un problème de micro ou de séparation des voix, pas de taille de modèle.",
+          ],
+        },
+      },
+      {
+        kind: 'decisions',
+        title: { en: 'Product names without training', fr: 'Les noms de produits sans entraînement' },
+        figures: ['speech-to-text/vocab'],
+        body: {
+          en: [
+            'Without help, "LangGraph et interroge Qdrant" came out as "*l\'âme Graf* et interroge *Cudran*". Passing the list of terms as **hotwords lifted their recognition from 52 % to 88 % in French** (81 % to 96 % in English) **without hurting ordinary speech** with turbo (6.1 % → 6.0 % WER). The smaller model gains more but starts hearing the listed words where they were not said (14.2 % → 16.1 % WER): with it, the list should be switched on per context.',
+          ],
+          fr: [
+            "Sans aide, « LangGraph et interroge Qdrant » est sorti en « *l'âme Graf* et interroge *Cudran* ». Passer la liste des termes en **hotwords a fait passer leur reconnaissance de 52 % à 88 % en français** (81 % à 96 % en anglais) **sans dégrader la parole ordinaire** avec turbo (6,1 % → 6,0 % de WER). Le petit modèle gagne davantage mais se met à entendre les mots de la liste là où ils n'ont pas été dits (14,2 % → 16,1 % de WER) : avec lui, la liste s'active selon le contexte.",
+          ],
+        },
+      },
+      {
+        kind: 'limitations',
+        body: {
+          en: [
+            'FLEURS is read speech recorded cleanly: spontaneous speech, accents and overlaps are harder, so the absolute WERs are best cases. The product-name sentences are synthesised (a French voice pronouncing English names the French way). Diarization, long-form audio and fine-tuning are not measured.',
+          ],
+          fr: [
+            "FLEURS est de la parole lue, enregistrée proprement : la parole spontanée, les accents et les chevauchements sont plus difficiles, donc les WER absolus sont des meilleurs cas. Les phrases à noms de produits sont synthétisées (une voix française qui prononce les noms anglais à la française). La diarisation, l'audio long et le fine-tuning ne sont pas mesurés.",
+          ],
+        },
+      },
+    ],
+    figures: [
+      {
+        src: 'speech-to-text/wer_models',
+        width: 1200,
+        height: 540,
+        alt: {
+          en: 'Word error rate by model, French and English: tiny 37.3 and 13.2, base 25.6 and 9.8, small 13.4 and 6.7, turbo 6.0 and 4.8, turbo on the Groq API 5.8 and 4.9.',
+          fr: "Taux d'erreur par mot selon le modèle, français et anglais : tiny 37,3 et 13,2, base 25,6 et 9,8, small 13,4 et 6,7, turbo 6,0 et 4,8, turbo sur l'API Groq 5,8 et 4,9.",
+        },
+        caption: { en: 'FLEURS, 300 sentences per language.', fr: 'FLEURS, 300 phrases par langue.' },
+      },
+      {
+        src: 'speech-to-text/noise',
+        width: 1260,
+        height: 510,
+        alt: {
+          en: 'WER against signal-to-noise ratio for small and turbo int8: turbo stays near 6 to 11 % down to 10 dB, both exceed 100 % at 0 dB.',
+          fr: 'WER selon le rapport signal sur bruit pour small et turbo int8 : turbo reste entre 6 et 11 % jusqu’à 10 dB, les deux dépassent 100 % à 0 dB.',
+        },
+        caption: { en: 'Babble from four other speakers.', fr: 'Bruit de quatre autres locuteurs.' },
+      },
+      {
+        src: 'speech-to-text/vocab',
+        width: 1050,
+        height: 510,
+        alt: {
+          en: 'Share of product names recognised by Whisper turbo: no help 52 % French and 81 % English, hotwords 88 % and 96 %, prompt 85 % and 96 %.',
+          fr: 'Part des noms de produits reconnus par Whisper turbo : sans aide 52 % en français et 81 % en anglais, hotwords 88 % et 96 %, prompt 85 % et 96 %.',
+        },
+        caption: { en: 'A list of terms, no training.', fr: 'Une liste de termes, sans entraînement.' },
+      },
+    ],
+  },
+  {
     slug: 'agentic-search',
     repo: 'agentic-search',
     featured: false,

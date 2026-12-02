@@ -111,6 +111,12 @@ The English and French texts state the same facts; each row covers both.
 | | Retrieval on 508 questions: hybrid 0.549 / 0.679, BM25 0.531 / 0.648, dense 0.492 / 0.636; overlap 0.999 | README Results; reports/retrieval.json |
 | | 1.5B FP16 2.98 GiB, 602 tok/s, 0.680; 1.5B AWQ 1.10 GiB, 1,133 tok/s, 0.545; 3B AWQ 1.95 GiB, 700 tok/s, 0.625 (1.9×, 2.7×, −13.5 points) | README Models; reports/speed_*.json, qa_*_fixed.json |
 | | Rewrite 0.607 vs 0.650 hit@5; +3.5 test / +1 held-out; agent 0.670 vs fixed 0.645 held-out, interval includes zero; 3× latency; "roo bars" accepted | README The agent, Limits; reports/qa_awq-3b_*.json |
+| voice-agent | 90 % of 40 spoken commands (80 runs), 92.5 % from text, qwen3.8-27b 82.5 %; voice + babble 10 dB 90 %; WER 8.1 / 7.3 %; language ID 100 % | voice-agent README Evaluation; reports/eval_*.json |
+| | Latency median 1.36 s: ASR 0.72 s (0.34 s language fixed), agent 0.50 s, TTS 0.12 s; "mélapol"; notes with dates 7 / 9 spoken runs failed; qwen 5 of 7 failures announced unset dates; no delete / send without confirmation (by construction) | README Latency, What the failures say; reports/latency_*.json |
+| speech-to-text | FLEURS 300 + 300 sentences; WER fr / en: tiny 37.3 / 13.2, base 25.6 / 9.8, small 13.4 / 6.7, turbo 6.0 / 4.8, turbo int8 6.2 / 4.9 (1.3 GB vs 2.4 GB), Groq 5.8 / 4.9; faster-whisper 2.2× vs transformers; CPU RTF 0.72; small → turbo −7.4 / −1.9 points | speech-to-text README Results; reports/asr_*.json, comparisons.json |
+| | Noise turbo 6.1 / 11.1 / 27.3 / 122.3 % fr at 20 / 10 / 5 / 0 dB, insertions 67 % at 0 dB; LID 69 / 84 / 97 / 100 %; hotwords 52 → 88 % fr, 81 → 96 % en, ordinary speech 6.1 → 6.0 %, small 14.2 → 16.1 %; "l'âme Graf … Cudran" | README Noise, Language identification, Product names; reports/noise_*, lid_*, vocab_*.json |
+| PropulsAI bullets (2026-12-02) | PR-AUC 0.87 over all fraud (0.4 % prevalence), 0.48 on fraud no rule catches; data and model governance (traceability of data and entities, access rights, reliability over time) | CV v3 (`claude-code/cv_v3/etat_cv_2026-12-01.md` §2–3); confirmed by Sekou on 2026-12-02 |
+| Skills: speech-to-text (Whisper), voice agents, TTS (Piper), data governance | the two projects above; governance confirmed by Sekou | |
 
 ## In-browser demos (`src/demos/`, `public/demos/`)
 | Demo | Source |

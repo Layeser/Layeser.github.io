@@ -19,18 +19,18 @@ export const experience: Experience[] = [
         end: '2026-09',
         bullets: {
           en: [
-            'Fraud detection on 2 M transactions, supervised and unsupervised (**PR-AUC 0.87**): it recovers the business-rule alerts and finds the fraud the rules do not cover.',
+            'Fraud detection on 2 M transactions, supervised and unsupervised: **PR-AUC 0.87** over all fraud (0.4 % prevalence), **0.48** on the fraud no business rule catches.',
             'Alert threshold set by a financial cost (missed fraud vs blocked legitimate transactions), evaluated on history.',
             'An AI-agent system (LangGraph, MCP) that helps auditors triage and investigate alerts.',
             'Data ingestion: historical load, then real time through SQL Server CDC, Debezium and Kafka.',
-            'Model lifecycle: tracking and versioning (MLflow, DVC), drift detection (Evidently), Docker.',
+            'Data and model governance: traceability of the data used and the entities affected, access rights, versioning (MLflow, DVC), reliability monitored over time (drift, Evidently).',
           ],
           fr: [
-            "Détection de fraude sur 2 M de transactions, supervisée et non supervisée (**PR-AUC de 0,87**) : elle retrouve les alertes des règles métier et détecte les fraudes qu'elles ne couvrent pas.",
+            "Détection de fraude sur 2 M de transactions, supervisée et non supervisée : **PR-AUC de 0,87** sur l'ensemble des fraudes (prévalence 0,4 %), **0,48** sur les seules fraudes qu'aucune règle métier ne détecte.",
             "Seuil d'alerte fixé par un coût financier (fraudes manquées vs transactions légitimes bloquées), évalué sur l'historique.",
             "Un système d'agents IA (LangGraph, MCP) qui assiste les auditeurs dans le tri et l'investigation des alertes.",
             'Ingestion des données : historique, puis temps réel via CDC SQL Server, Debezium et Kafka.',
-            'Cycle de vie des modèles : suivi et versionnage (MLflow, DVC), détection de drift (Evidently), Docker.',
+            "Gouvernance des données et des modèles : traçabilité des données utilisées et des entités touchées, droits d'accès, versionnage (MLflow, DVC), fiabilité suivie dans le temps (dérive, Evidently).",
           ],
         },
       },
@@ -209,6 +209,7 @@ export const skills: SkillGroup[] = [
       'prompt engineering', 'LangChain', 'LangGraph', { en: 'AI agents', fr: 'agents IA' }, { en: 'multi-agent systems', fr: 'systèmes multi-agents' },
       'tool calling', 'MCP', 'vLLM', { en: 'quantization (AWQ)', fr: 'quantization (AWQ)' }, 'Elasticsearch', 'Qdrant', 'Pinecone', 'FAISS', 'Chroma', 'pgvector',
       'guardrails', 'RAGAS', 'LangSmith', 'LLM-as-a-judge',
+      { en: 'speech-to-text (Whisper, faster-whisper)', fr: 'speech-to-text (Whisper, faster-whisper)' }, { en: 'voice agents', fr: 'agents vocaux' }, 'TTS (Piper)',
     ],
   },
   {
@@ -223,7 +224,7 @@ export const skills: SkillGroup[] = [
     title: { en: 'MLOps & DevOps', fr: 'MLOps & DevOps' },
     items: [
       'MLflow', 'DVC', 'Docker', 'Kubernetes', 'CI/CD (GitHub Actions)', 'pytest', 'Locust', 'Optuna', 'Evidently', 'Prometheus',
-      'Grafana', 'AWS (S3, EC2, SageMaker)', 'Azure',
+      'Grafana', { en: 'data governance', fr: 'gouvernance des données' }, 'AWS (S3, EC2, SageMaker)', 'Azure',
     ],
     inTraining: ['Terraform', 'GCP'],
   },
